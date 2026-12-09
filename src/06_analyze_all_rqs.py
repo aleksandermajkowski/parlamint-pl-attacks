@@ -53,6 +53,7 @@ POLISH_STOPWORDS = set(
     polsce polski polska polskie polskich polskim polską polsku kraju kraj rząd rządu rządem rządy posłowie poseł posła senator
     chciałam chciałem chcemy mówię mówią mówiłem mówiłam drodzy prostu klub klubu klubie koła koło dzwonek oklaski głosy sali
     imieniu wnoszę zgłaszam szanowny szanowna koleżanki koledzy parlamentarny poselski poselskiego parlamentarnego
+    powiedział powiedziała zapytać robicie robią robimy czcigodny czcigodna tys projektem projektu zmiany zmian bydgoszczy
     """.split()
 )
 
@@ -284,17 +285,29 @@ def fightin_words(df_atk: pd.DataFrame, group_col: str = "party_major", top_k: i
 
 
 def main():
-    working = pd.read_parquet(DATA_DIR / "corpus_working.parquet")
+    census_p = DATA_DIR / "corpus_full_census.parquet"
+    census_m4_p = DATA_DIR / "preds_m4_census.parquet"
+    is_full_census = census_p.exists() and census_m4_p.exists()
+
+    working_h5 = pd.read_parquet(DATA_DIR / "corpus_working.parquet")
+    working_h5["year"] = working_h5["date"].astype(str).str[:4].astype(int)
     m1 = pd.read_parquet(DATA_DIR / "preds_m1_working.parquet")
     m2 = pd.read_parquet(DATA_DIR / "preds_m2_working.parquet")
     m3 = pd.read_parquet(DATA_DIR / "preds_m3_working.parquet")
-    m4 = pd.read_parquet(DATA_DIR / "preds_m4_working.parquet")
     speakers = pd.read_parquet(DATA_DIR / "speakers.parquet")
 
-    # Merge M4 onto working
+    if is_full_census:
+        working = pd.read_parquet(census_p)
+        m4 = pd.read_parquet(census_m4_p)
+        print(f"Using 100% FULL CENSUS mode: {len(working):,} segments!")
+    else:
+        working = working_h5.copy()
+        m4 = pd.read_parquet(DATA_DIR / "preds_m4_working.parquet")
+
+    # Merge M4 onto working/census
     df = working.merge(m4, on="seg_id", how="inner")
     df["year"] = df["date"].astype(str).str[:4].astype(int)
-    print(f"Merged working + M4: {len(df):,} / {len(working):,} segments")
+    print(f"Merged corpus + M4: {len(df):,} / {len(working):,} segments")
 
     # Refine attack target using ParlaMint speaker metadata
     mapper = build_politician_party_mapper(speakers)
@@ -591,9 +604,10 @@ def main():
 
     # ================================================================
     # H5 / Result #6: Stability of H1 conclusion across ALL methods
-    # (M1, M2, M3 SetFit-API, M3+ Full Probe, M4a Qwen 3.7 Flash, M4b DeepSeek V4.1 Flash) on all 29,646 segments!
+    # (M1, M2, M3 SetFit-API, M3+ Full Probe, M4a Qwen 3.7 Flash, M4b DeepSeek V4.1 Flash) on the 29,646 stratified cohort!
     # ================================================================
-    m_join = main_df[["seg_id", "party_major", "topic_group", "pop_weight", "atk"]].rename(columns={"atk": "m4b_atk"})
+    h5_base = working_h5[working_h5["sample_source"] == "stratified_main"][["seg_id", "party_major", "topic_group", "pop_weight"]].copy()
+    m_join = h5_base.merge(m4[["seg_id", "atk"]].rename(columns={"atk": "m4b_atk"}), on="seg_id", how="inner")
     m_join = m_join.merge(m1[["seg_id", "atk"]].rename(columns={"atk": "m1_atk"}), on="seg_id", how="left")
     m_join = m_join.merge(m2[["seg_id", "atk"]].rename(columns={"atk": "m2_atk"}), on="seg_id", how="left")
     m_join = m_join.merge(m3[["seg_id", "atk", "atk_full"]].rename(columns={"atk": "m3_atk", "atk_full": "m3full_atk"}), on="seg_id", how="left")
@@ -677,8 +691,10 @@ def main():
 
     # Save master JSON summary for slide generation & verification
     master = {
+        "is_full_census": bool(is_full_census),
         "corpus_n_annotated": int(len(df)),
         "main_stratified_n": int(len(main_df)),
+        "total_attacks_n": int(main_df["atk"].sum()),
         "homeless_census_n": int(len(hom)),
         "overall_attack_rate_weighted_pct": round(weighted_prop_ci(main_df["atk"], main_df["pop_weight"])[0] * 100, 2),
         "h1": {

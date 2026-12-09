@@ -2,769 +2,769 @@
   "PiS": [
     {
       "word": "platformy",
-      "z_score": 12.68,
-      "log_odds": 1.281,
-      "count_party": 150,
-      "count_other": 216
+      "z_score": 29.17,
+      "log_odds": 1.379,
+      "count_party": 1052,
+      "count_other": 653
     },
     {
       "word": "obywatelskiej",
-      "z_score": 12.2,
-      "log_odds": 1.33,
-      "count_party": 132,
-      "count_other": 180
+      "z_score": 24.8,
+      "log_odds": 1.22,
+      "count_party": 880,
+      "count_other": 651
     },
     {
       "word": "psl",
-      "z_score": 9.11,
-      "log_odds": 1.18,
-      "count_party": 87,
-      "count_other": 140
+      "z_score": 23.34,
+      "log_odds": 1.443,
+      "count_party": 641,
+      "count_other": 370
     },
     {
       "word": "opozycji",
-      "z_score": 8.74,
-      "log_odds": 1.004,
-      "count_party": 102,
-      "count_other": 200
-    },
-    {
-      "word": "tusk",
-      "z_score": 7.19,
-      "log_odds": 2.175,
-      "count_party": 28,
-      "count_other": 15
-    },
-    {
-      "word": "rządów",
-      "z_score": 7.15,
-      "log_odds": 0.817,
-      "count_party": 95,
-      "count_other": 230
-    },
-    {
-      "word": "europejska",
-      "z_score": 6.67,
-      "log_odds": 0.708,
-      "count_party": 105,
-      "count_other": 288
-    },
-    {
-      "word": "państw",
-      "z_score": 6.58,
-      "log_odds": 0.785,
-      "count_party": 86,
-      "count_other": 216
-    },
-    {
-      "word": "członkowskich",
-      "z_score": 6.53,
-      "log_odds": 1.714,
-      "count_party": 28,
-      "count_other": 25
-    },
-    {
-      "word": "senatorze",
-      "z_score": 6.47,
-      "log_odds": 1.178,
-      "count_party": 44,
-      "count_other": 71
+      "z_score": 20.77,
+      "log_odds": 1.179,
+      "count_party": 645,
+      "count_other": 499
     },
     {
       "word": "europejskiej",
-      "z_score": 6.3,
-      "log_odds": 0.363,
-      "count_party": 308,
-      "count_other": 1270
+      "z_score": 20.29,
+      "log_odds": 0.561,
+      "count_party": 1948,
+      "count_other": 2979
     },
     {
-      "word": "latach",
-      "z_score": 5.97,
-      "log_odds": 0.612,
-      "count_party": 108,
-      "count_other": 331
+      "word": "rządów",
+      "z_score": 18.62,
+      "log_odds": 0.939,
+      "count_party": 712,
+      "count_other": 717
     },
     {
-      "word": "donald",
-      "z_score": 5.94,
-      "log_odds": 2.191,
-      "count_party": 19,
-      "count_other": 10
-    },
-    {
-      "word": "relokacji",
-      "z_score": 5.84,
-      "log_odds": 1.935,
-      "count_party": 20,
-      "count_other": 14
-    },
-    {
-      "word": "imigrantów",
-      "z_score": 5.83,
-      "log_odds": 1.039,
-      "count_party": 43,
-      "count_other": 81
+      "word": "państw",
+      "z_score": 18.02,
+      "log_odds": 1.118,
+      "count_party": 521,
+      "count_other": 431
     },
     {
       "word": "unii",
-      "z_score": 5.64,
-      "log_odds": 0.336,
-      "count_party": 285,
-      "count_other": 1214
+      "z_score": 17.85,
+      "log_odds": 0.508,
+      "count_party": 1797,
+      "count_other": 2916
     },
     {
-      "word": "tuska",
-      "z_score": 5.61,
-      "log_odds": 1.264,
-      "count_party": 30,
-      "count_other": 44
+      "word": "latach",
+      "z_score": 13.81,
+      "log_odds": 0.649,
+      "count_party": 705,
+      "count_other": 977
     },
     {
-      "word": "proces",
-      "z_score": 5.55,
-      "log_odds": 0.975,
-      "count_party": 43,
-      "count_other": 87
+      "word": "członkowskich",
+      "z_score": 13.5,
+      "log_odds": 1.79,
+      "count_party": 177,
+      "count_other": 69
+    },
+    {
+      "word": "europejska",
+      "z_score": 13.04,
+      "log_odds": 0.748,
+      "count_party": 498,
+      "count_other": 619
+    },
+    {
+      "word": "tusk",
+      "z_score": 12.92,
+      "log_odds": 1.734,
+      "count_party": 166,
+      "count_other": 69
+    },
+    {
+      "word": "donald",
+      "z_score": 12.02,
+      "log_odds": 1.952,
+      "count_party": 133,
+      "count_other": 43
+    },
+    {
+      "word": "europy",
+      "z_score": 11.54,
+      "log_odds": 0.717,
+      "count_party": 417,
+      "count_other": 536
+    },
+    {
+      "word": "opozycja",
+      "z_score": 11.41,
+      "log_odds": 0.888,
+      "count_party": 291,
+      "count_other": 310
+    },
+    {
+      "word": "czasów",
+      "z_score": 11.29,
+      "log_odds": 0.942,
+      "count_party": 261,
+      "count_other": 262
+    },
+    {
+      "word": "myślę",
+      "z_score": 11.06,
+      "log_odds": 0.515,
+      "count_party": 675,
+      "count_other": 1086
+    },
+    {
+      "word": "wypowiedzi",
+      "z_score": 10.53,
+      "log_odds": 0.69,
+      "count_party": 370,
+      "count_other": 490
     }
   ],
   "KO": [
     {
-      "word": "mieszkanie",
-      "z_score": 8.64,
-      "log_odds": 0.991,
-      "count_party": 150,
-      "count_other": 128
-    },
-    {
       "word": "pis",
-      "z_score": 8.44,
-      "log_odds": 0.461,
-      "count_party": 499,
-      "count_other": 764
+      "z_score": 23.79,
+      "log_odds": 0.746,
+      "count_party": 2972,
+      "count_other": 1283
     },
     {
-      "word": "uchodźców",
-      "z_score": 8.29,
-      "log_odds": 0.9,
-      "count_party": 159,
-      "count_other": 150
+      "word": "finansów",
+      "z_score": 12.53,
+      "log_odds": 0.498,
+      "count_party": 1565,
+      "count_other": 892
     },
     {
-      "word": "program",
-      "z_score": 7.62,
-      "log_odds": 0.712,
-      "count_party": 194,
+      "word": "pieniędzy",
+      "z_score": 10.24,
+      "log_odds": 0.38,
+      "count_party": 1660,
+      "count_other": 1078
+    },
+    {
+      "word": "skok",
+      "z_score": 10.22,
+      "log_odds": 0.762,
+      "count_party": 532,
       "count_other": 225
     },
     {
-      "word": "mieszkań",
-      "z_score": 7.13,
-      "log_odds": 0.654,
-      "count_party": 195,
-      "count_other": 241
+      "word": "mówi",
+      "z_score": 10.03,
+      "log_odds": 0.36,
+      "count_party": 1758,
+      "count_other": 1168
     },
     {
-      "word": "programu",
-      "z_score": 6.82,
-      "log_odds": 0.781,
-      "count_party": 134,
-      "count_other": 144
+      "word": "wprowadzacie",
+      "z_score": 10.01,
+      "log_odds": 1.08,
+      "count_party": 321,
+      "count_other": 94
+    },
+    {
+      "word": "podatek",
+      "z_score": 9.87,
+      "log_odds": 0.467,
+      "count_party": 1082,
+      "count_other": 638
+    },
+    {
+      "word": "premier",
+      "z_score": 9.81,
+      "log_odds": 0.334,
+      "count_party": 1917,
+      "count_other": 1310
+    },
+    {
+      "word": "chcecie",
+      "z_score": 9.4,
+      "log_odds": 0.391,
+      "count_party": 1330,
+      "count_other": 853
+    },
+    {
+      "word": "publicznych",
+      "z_score": 9.2,
+      "log_odds": 0.446,
+      "count_party": 1016,
+      "count_other": 613
+    },
+    {
+      "word": "pieniądze",
+      "z_score": 9.05,
+      "log_odds": 0.266,
+      "count_party": 2466,
+      "count_other": 1817
+    },
+    {
+      "word": "zero",
+      "z_score": 8.95,
+      "log_odds": 1.058,
+      "count_party": 263,
+      "count_other": 79
+    },
+    {
+      "word": "macie",
+      "z_score": 8.86,
+      "log_odds": 0.454,
+      "count_party": 913,
+      "count_other": 546
+    },
+    {
+      "word": "mówił",
+      "z_score": 8.76,
+      "log_odds": 0.331,
+      "count_party": 1556,
+      "count_other": 1067
+    },
+    {
+      "word": "kompletnie",
+      "z_score": 8.76,
+      "log_odds": 0.79,
+      "count_party": 371,
+      "count_other": 152
+    },
+    {
+      "word": "budżecie",
+      "z_score": 8.68,
+      "log_odds": 0.495,
+      "count_party": 758,
+      "count_other": 433
+    },
+    {
+      "word": "ustawie",
+      "z_score": 8.56,
+      "log_odds": 0.358,
+      "count_party": 1291,
+      "count_other": 859
     },
     {
       "word": "ministra",
-      "z_score": 6.58,
-      "log_odds": 0.389,
-      "count_party": 413,
-      "count_other": 685
-    },
-    {
-      "word": "nieruchomości",
-      "z_score": 6.38,
-      "log_odds": 0.786,
-      "count_party": 116,
-      "count_other": 124
-    },
-    {
-      "word": "senatora",
-      "z_score": 6.24,
-      "log_odds": 1.178,
-      "count_party": 62,
-      "count_other": 43
-    },
-    {
-      "word": "obrony",
-      "z_score": 5.72,
-      "log_odds": 0.42,
-      "count_party": 271,
-      "count_other": 434
-    },
-    {
-      "word": "antoni",
-      "z_score": 5.7,
-      "log_odds": 1.472,
-      "count_party": 40,
-      "count_other": 20
-    },
-    {
-      "word": "powiedział",
-      "z_score": 5.44,
-      "log_odds": 0.447,
-      "count_party": 220,
-      "count_other": 342
-    },
-    {
-      "word": "kzn",
-      "z_score": 5.43,
-      "log_odds": 2.196,
-      "count_party": 28,
-      "count_other": 6
-    },
-    {
-      "word": "zasób",
-      "z_score": 5.2,
-      "log_odds": 1.927,
-      "count_party": 27,
-      "count_other": 8
-    },
-    {
-      "word": "absolutnie",
-      "z_score": 5.09,
-      "log_odds": 0.637,
-      "count_party": 104,
-      "count_other": 131
-    },
-    {
-      "word": "zatem",
-      "z_score": 5.05,
-      "log_odds": 0.583,
-      "count_party": 119,
-      "count_other": 159
-    },
-    {
-      "word": "macierewicza",
-      "z_score": 5.01,
-      "log_odds": 0.912,
-      "count_party": 57,
-      "count_other": 53
-    },
-    {
-      "word": "uchodźcy",
-      "z_score": 4.96,
-      "log_odds": 1.18,
-      "count_party": 39,
-      "count_other": 27
+      "z_score": 8.46,
+      "log_odds": 0.275,
+      "count_party": 2028,
+      "count_other": 1479
     }
   ],
   "KP-PSL": [
     {
-      "word": "macierewicz",
-      "z_score": 9.17,
-      "log_odds": 1.338,
-      "count_party": 82,
-      "count_other": 89
-    },
-    {
       "word": "rolników",
-      "z_score": 6.2,
-      "log_odds": 1.572,
-      "count_party": 31,
-      "count_other": 26
+      "z_score": 10.57,
+      "log_odds": 1.551,
+      "count_party": 66,
+      "count_other": 113
     },
     {
-      "word": "pis",
-      "z_score": 5.92,
-      "log_odds": 0.363,
-      "count_party": 297,
-      "count_other": 966
-    },
-    {
-      "word": "prezydenta",
-      "z_score": 5.69,
-      "log_odds": 0.71,
-      "count_party": 83,
-      "count_other": 181
-    },
-    {
-      "word": "rolnictwa",
-      "z_score": 5.54,
-      "log_odds": 1.686,
-      "count_party": 23,
-      "count_other": 17
-    },
-    {
-      "word": "bogu",
-      "z_score": 5.43,
-      "log_odds": 1.779,
-      "count_party": 21,
-      "count_other": 14
-    },
-    {
-      "word": "demokratów",
-      "z_score": 5.42,
-      "log_odds": 4.456,
-      "count_party": 31,
-      "count_other": 0
-    },
-    {
-      "word": "radzieckiego",
-      "z_score": 5.31,
-      "log_odds": 1.906,
-      "count_party": 19,
-      "count_other": 11
-    },
-    {
-      "word": "europejskich",
-      "z_score": 5.18,
-      "log_odds": 0.733,
-      "count_party": 65,
-      "count_other": 138
-    },
-    {
-      "word": "historii",
-      "z_score": 5.17,
-      "log_odds": 0.739,
-      "count_party": 64,
-      "count_other": 135
-    },
-    {
-      "word": "wystąpienie",
-      "z_score": 5.13,
-      "log_odds": 1.07,
-      "count_party": 35,
-      "count_other": 51
-    },
-    {
-      "word": "zdrowia",
-      "z_score": 5.11,
-      "log_odds": 0.278,
-      "count_party": 363,
-      "count_other": 1305
-    },
-    {
-      "word": "ochrony",
-      "z_score": 4.95,
-      "log_odds": 0.462,
-      "count_party": 133,
-      "count_other": 385
-    },
-    {
-      "word": "rzeczypospolitej",
-      "z_score": 4.9,
-      "log_odds": 0.516,
-      "count_party": 107,
-      "count_other": 291
-    },
-    {
-      "word": "polskiej",
-      "z_score": 4.83,
-      "log_odds": 0.353,
-      "count_party": 208,
-      "count_other": 684
-    },
-    {
-      "word": "helikoptery",
-      "z_score": 4.81,
-      "log_odds": 2.333,
-      "count_party": 14,
-      "count_other": 5
+      "word": "macierewicz",
+      "z_score": 9.59,
+      "log_odds": 1.139,
+      "count_party": 84,
+      "count_other": 229
     },
     {
       "word": "rolnikom",
-      "z_score": 4.78,
-      "log_odds": 1.98,
-      "count_party": 15,
-      "count_other": 8
+      "z_score": 8.91,
+      "log_odds": 2.606,
+      "count_party": 30,
+      "count_other": 16
     },
     {
-      "word": "agentów",
-      "z_score": 4.67,
+      "word": "pis",
+      "z_score": 8.31,
+      "log_odds": 0.336,
+      "count_party": 509,
+      "count_other": 3746
+    },
+    {
+      "word": "demokratów",
+      "z_score": 7.78,
+      "log_odds": 4.652,
+      "count_party": 39,
+      "count_other": 1
+    },
+    {
+      "word": "rolnictwa",
+      "z_score": 6.8,
+      "log_odds": 1.293,
+      "count_party": 35,
+      "count_other": 80
+    },
+    {
+      "word": "bogu",
+      "z_score": 6.79,
+      "log_odds": 1.721,
+      "count_party": 24,
+      "count_other": 34
+    },
+    {
+      "word": "rolnictwo",
+      "z_score": 6.59,
       "log_odds": 2.037,
+      "count_party": 19,
+      "count_other": 19
+    },
+    {
+      "word": "polskiej",
+      "z_score": 6.45,
+      "log_odds": 0.348,
+      "count_party": 289,
+      "count_other": 2093
+    },
+    {
+      "word": "przedsiębiorców",
+      "z_score": 6.38,
+      "log_odds": 0.355,
+      "count_party": 271,
+      "count_other": 1942
+    },
+    {
+      "word": "radzieckiego",
+      "z_score": 6.17,
+      "log_odds": 1.788,
+      "count_party": 19,
+      "count_other": 25
+    },
+    {
+      "word": "celnej",
+      "z_score": 6.06,
+      "log_odds": 1.394,
+      "count_party": 25,
+      "count_other": 51
+    },
+    {
+      "word": "aws",
+      "z_score": 6.06,
+      "log_odds": 1.815,
+      "count_party": 18,
+      "count_other": 23
+    },
+    {
+      "word": "proponowane",
+      "z_score": 5.94,
+      "log_odds": 0.91,
+      "count_party": 46,
+      "count_other": 164
+    },
+    {
+      "word": "przedkładany",
+      "z_score": 5.92,
+      "log_odds": 3.387,
       "count_party": 14,
-      "count_other": 7
+      "count_other": 3
+    },
+    {
+      "word": "naprzeciw",
+      "z_score": 5.82,
+      "log_odds": 1.033,
+      "count_party": 36,
+      "count_other": 111
+    },
+    {
+      "word": "andrzeja",
+      "z_score": 5.82,
+      "log_odds": 1.092,
+      "count_party": 33,
+      "count_other": 95
+    },
+    {
+      "word": "rolnictwie",
+      "z_score": 5.82,
+      "log_odds": 1.881,
+      "count_party": 16,
+      "count_other": 19
     }
   ],
   "Lewica": [
     {
-      "word": "zdrowia",
-      "z_score": 11.53,
-      "log_odds": 0.579,
-      "count_party": 496,
-      "count_other": 1172
+      "word": "covid",
+      "z_score": 12.24,
+      "log_odds": 0.81,
+      "count_party": 238,
+      "count_other": 934
     },
     {
-      "word": "polek",
-      "z_score": 10.84,
-      "log_odds": 1.782,
-      "count_party": 87,
-      "count_other": 54
+      "word": "zdrowia",
+      "z_score": 12.19,
+      "log_odds": 0.413,
+      "count_party": 763,
+      "count_other": 4938
     },
     {
       "word": "pandemii",
-      "z_score": 10.32,
-      "log_odds": 1.342,
-      "count_party": 107,
-      "count_other": 108
+      "z_score": 12.02,
+      "log_odds": 0.956,
+      "count_party": 175,
+      "count_other": 577
     },
     {
-      "word": "szpitale",
-      "z_score": 9.89,
-      "log_odds": 1.276,
-      "count_party": 105,
-      "count_other": 114
-    },
-    {
-      "word": "pracowników",
-      "z_score": 8.45,
-      "log_odds": 0.738,
-      "count_party": 176,
-      "count_other": 347
+      "word": "polek",
+      "z_score": 11.66,
+      "log_odds": 1.186,
+      "count_party": 118,
+      "count_other": 298
     },
     {
       "word": "pracownicy",
-      "z_score": 8.41,
-      "log_odds": 1.128,
-      "count_party": 90,
-      "count_other": 115
+      "z_score": 11.18,
+      "log_odds": 0.962,
+      "count_party": 150,
+      "count_other": 491
     },
     {
-      "word": "granicy",
-      "z_score": 8.23,
-      "log_odds": 0.797,
-      "count_party": 147,
-      "count_other": 271
-    },
-    {
-      "word": "covid",
-      "z_score": 8.04,
-      "log_odds": 0.775,
-      "count_party": 147,
-      "count_other": 278
-    },
-    {
-      "word": "odbudowy",
-      "z_score": 7.93,
-      "log_odds": 1.24,
-      "count_party": 70,
-      "count_other": 79
-    },
-    {
-      "word": "pracy",
-      "z_score": 7.84,
-      "log_odds": 0.506,
-      "count_party": 291,
-      "count_other": 746
-    },
-    {
-      "word": "szpitali",
-      "z_score": 7.83,
-      "log_odds": 0.837,
-      "count_party": 123,
-      "count_other": 217
+      "word": "pracowników",
+      "z_score": 11.09,
+      "log_odds": 0.617,
+      "count_party": 310,
+      "count_other": 1541
     },
     {
       "word": "pielęgniarek",
-      "z_score": 7.8,
-      "log_odds": 1.237,
-      "count_party": 68,
-      "count_other": 77
+      "z_score": 10.36,
+      "log_odds": 1.022,
+      "count_party": 117,
+      "count_other": 357
     },
     {
-      "word": "dzieci",
-      "z_score": 7.59,
-      "log_odds": 0.648,
-      "count_party": 177,
-      "count_other": 386
-    },
-    {
-      "word": "bydgoszczy",
-      "z_score": 7.58,
-      "log_odds": 3.075,
-      "count_party": 38,
-      "count_other": 5
-    },
-    {
-      "word": "kobiety",
-      "z_score": 7.29,
-      "log_odds": 1.35,
+      "word": "uprzejmie",
+      "z_score": 10.27,
+      "log_odds": 1.791,
       "count_party": 53,
-      "count_other": 53
+      "count_other": 68
     },
     {
-      "word": "pielęgniarki",
-      "z_score": 7.09,
-      "log_odds": 1.332,
-      "count_party": 51,
-      "count_other": 52
+      "word": "ciąży",
+      "z_score": 10.05,
+      "log_odds": 1.599,
+      "count_party": 58,
+      "count_other": 92
+    },
+    {
+      "word": "granicy",
+      "z_score": 10.04,
+      "log_odds": 0.833,
+      "count_party": 153,
+      "count_other": 584
+    },
+    {
+      "word": "szpitale",
+      "z_score": 9.86,
+      "log_odds": 0.831,
+      "count_party": 148,
+      "count_other": 566
+    },
+    {
+      "word": "jasność",
+      "z_score": 9.74,
+      "log_odds": 2.039,
+      "count_party": 42,
+      "count_other": 41
+    },
+    {
+      "word": "polki",
+      "z_score": 9.44,
+      "log_odds": 1.399,
+      "count_party": 61,
+      "count_other": 121
     },
     {
       "word": "mur",
-      "z_score": 7.09,
-      "log_odds": 1.537,
+      "z_score": 8.75,
+      "log_odds": 1.629,
       "count_party": 43,
-      "count_other": 35
+      "count_other": 66
     },
     {
-      "word": "ziobro",
-      "z_score": 7.06,
-      "log_odds": 1.902,
-      "count_party": 35,
-      "count_other": 19
+      "word": "szpitali",
+      "z_score": 8.56,
+      "log_odds": 0.6,
+      "count_party": 194,
+      "count_other": 985
+    },
+    {
+      "word": "budżetówki",
+      "z_score": 8.56,
+      "log_odds": 2.643,
+      "count_party": 28,
+      "count_other": 14
+    },
+    {
+      "word": "szczepienia",
+      "z_score": 8.46,
+      "log_odds": 1.116,
+      "count_party": 68,
+      "count_other": 186
+    },
+    {
+      "word": "sportu",
+      "z_score": 8.42,
+      "log_odds": 1.206,
+      "count_party": 60,
+      "count_other": 148
     }
   ],
   "Konfederacja": [
     {
       "word": "podatki",
-      "z_score": 11.31,
-      "log_odds": 1.202,
-      "count_party": 143,
-      "count_other": 183
-    },
-    {
-      "word": "podatków",
-      "z_score": 10.91,
-      "log_odds": 1.137,
-      "count_party": 144,
-      "count_other": 198
-    },
-    {
-      "word": "podatek",
-      "z_score": 9.46,
-      "log_odds": 1.004,
-      "count_party": 130,
-      "count_other": 207
-    },
-    {
-      "word": "ludzie",
-      "z_score": 8.73,
-      "log_odds": 0.665,
-      "count_party": 217,
-      "count_other": 506
-    },
-    {
-      "word": "zus",
-      "z_score": 7.24,
-      "log_odds": 0.981,
-      "count_party": 79,
-      "count_other": 129
+      "z_score": 10.47,
+      "log_odds": 0.761,
+      "count_party": 172,
+      "count_other": 1000
     },
     {
       "word": "imigrantów",
-      "z_score": 7.08,
-      "log_odds": 1.219,
+      "z_score": 9.81,
+      "log_odds": 1.465,
       "count_party": 55,
-      "count_other": 69
+      "count_other": 137
     },
     {
-      "word": "momencie",
-      "z_score": 6.94,
-      "log_odds": 0.779,
-      "count_party": 105,
-      "count_other": 215
+      "word": "ludzie",
+      "z_score": 9.45,
+      "log_odds": 0.561,
+      "count_party": 234,
+      "count_other": 1776
     },
     {
-      "word": "uwagę",
-      "z_score": 6.89,
-      "log_odds": 0.59,
-      "count_party": 166,
-      "count_other": 421
+      "word": "socjalizm",
+      "z_score": 8.88,
+      "log_odds": 3.107,
+      "count_party": 25,
+      "count_other": 10
     },
     {
-      "word": "suwerenności",
-      "z_score": 6.75,
-      "log_odds": 1.296,
-      "count_party": 46,
-      "count_other": 53
+      "word": "podatków",
+      "z_score": 8.53,
+      "log_odds": 0.61,
+      "count_party": 165,
+      "count_other": 1170
     },
     {
       "word": "pretekstem",
-      "z_score": 6.74,
-      "log_odds": 2.406,
-      "count_party": 27,
-      "count_other": 9
+      "z_score": 7.56,
+      "log_odds": 1.561,
+      "count_party": 30,
+      "count_other": 67
     },
     {
-      "word": "podatkowy",
-      "z_score": 6.67,
-      "log_odds": 1.596,
-      "count_party": 35,
-      "count_other": 29
+      "word": "suwerenności",
+      "z_score": 7.38,
+      "log_odds": 1.122,
+      "count_party": 46,
+      "count_other": 171
     },
     {
-      "word": "podatku",
-      "z_score": 6.63,
-      "log_odds": 0.581,
-      "count_party": 158,
-      "count_other": 405
-    },
-    {
-      "word": "gospodarkę",
-      "z_score": 6.54,
-      "log_odds": 1.183,
-      "count_party": 49,
-      "count_other": 64
+      "word": "lewicy",
+      "z_score": 7.38,
+      "log_odds": 0.891,
+      "count_party": 66,
+      "count_other": 325
     },
     {
       "word": "unia",
-      "z_score": 6.4,
-      "log_odds": 0.673,
-      "count_party": 114,
-      "count_other": 263
+      "z_score": 7.29,
+      "log_odds": 0.612,
+      "count_party": 120,
+      "count_other": 849
     },
     {
-      "word": "prawda",
-      "z_score": 6.2,
-      "log_odds": 0.652,
-      "count_party": 113,
-      "count_other": 267
+      "word": "zus",
+      "z_score": 6.97,
+      "log_odds": 0.639,
+      "count_party": 102,
+      "count_other": 696
     },
     {
-      "word": "apteki",
-      "z_score": 6.18,
-      "log_odds": 1.551,
-      "count_party": 31,
-      "count_other": 27
+      "word": "szwecja",
+      "z_score": 6.88,
+      "log_odds": 2.062,
+      "count_party": 18,
+      "count_other": 23
+    },
+    {
+      "word": "momencie",
+      "z_score": 6.83,
+      "log_odds": 0.575,
+      "count_party": 117,
+      "count_other": 870
     },
     {
       "word": "przypomnijmy",
-      "z_score": 6.14,
-      "log_odds": 1.686,
-      "count_party": 28,
-      "count_other": 21
+      "z_score": 6.75,
+      "log_odds": 1.269,
+      "count_party": 32,
+      "count_other": 100
+    },
+    {
+      "word": "litwie",
+      "z_score": 6.61,
+      "log_odds": 1.507,
+      "count_party": 24,
+      "count_other": 57
+    },
+    {
+      "word": "obcych",
+      "z_score": 6.6,
+      "log_odds": 1.382,
+      "count_party": 27,
+      "count_other": 74
+    },
+    {
+      "word": "alkohol",
+      "z_score": 6.49,
+      "log_odds": 1.284,
+      "count_party": 29,
+      "count_other": 89
+    },
+    {
+      "word": "lockdownu",
+      "z_score": 6.38,
+      "log_odds": 1.995,
+      "count_party": 16,
+      "count_other": 22
     },
     {
       "word": "urzędników",
-      "z_score": 6.03,
-      "log_odds": 1.12,
-      "count_party": 45,
-      "count_other": 63
+      "z_score": 6.3,
+      "log_odds": 0.893,
+      "count_party": 48,
+      "count_other": 236
     }
   ],
   "Kukiz15": [
     {
       "word": "vat",
-      "z_score": 13.71,
-      "log_odds": 1.322,
-      "count_party": 140,
-      "count_other": 298
-    },
-    {
-      "word": "podatku",
-      "z_score": 8.86,
-      "log_odds": 0.836,
-      "count_party": 119,
-      "count_other": 444
+      "z_score": 9.18,
+      "log_odds": 0.539,
+      "count_party": 205,
+      "count_other": 2295
     },
     {
       "word": "podatków",
-      "z_score": 8.75,
-      "log_odds": 1.014,
-      "count_party": 85,
-      "count_other": 257
+      "z_score": 8.77,
+      "log_odds": 0.671,
+      "count_party": 131,
+      "count_other": 1204
     },
     {
       "word": "wolną",
-      "z_score": 7.63,
-      "log_odds": 1.763,
-      "count_party": 30,
-      "count_other": 39
+      "z_score": 8.35,
+      "log_odds": 1.216,
+      "count_party": 47,
+      "count_other": 210
     },
     {
-      "word": "przedsiębiorców",
-      "z_score": 7.48,
-      "log_odds": 0.776,
-      "count_party": 96,
-      "count_other": 385
-    },
-    {
-      "word": "podatki",
-      "z_score": 7.35,
-      "log_odds": 0.898,
-      "count_party": 73,
-      "count_other": 253
-    },
-    {
-      "word": "podatek",
-      "z_score": 6.96,
-      "log_odds": 0.847,
-      "count_party": 72,
-      "count_other": 265
+      "word": "urzędy",
+      "z_score": 7.83,
+      "log_odds": 1.362,
+      "count_party": 35,
+      "count_other": 131
     },
     {
       "word": "spółdzielni",
-      "z_score": 6.93,
-      "log_odds": 2.092,
-      "count_party": 21,
-      "count_other": 19
+      "z_score": 7.64,
+      "log_odds": 1.796,
+      "count_party": 23,
+      "count_other": 52
     },
     {
-      "word": "podwyższenie",
-      "z_score": 6.64,
-      "log_odds": 2.001,
-      "count_party": 20,
-      "count_other": 20
-    },
-    {
-      "word": "rocznie",
-      "z_score": 6.47,
-      "log_odds": 1.198,
-      "count_party": 36,
-      "count_other": 88
-    },
-    {
-      "word": "zarabiają",
-      "z_score": 6.45,
-      "log_odds": 1.505,
-      "count_party": 26,
-      "count_other": 45
-    },
-    {
-      "word": "sprawiedliwość",
-      "z_score": 6.41,
-      "log_odds": 0.787,
-      "count_party": 69,
-      "count_other": 273
-    },
-    {
-      "word": "kwotę",
-      "z_score": 6.27,
-      "log_odds": 1.072,
-      "count_party": 40,
-      "count_other": 113
+      "word": "podatku",
+      "z_score": 7.54,
+      "log_odds": 0.434,
+      "count_party": 198,
+      "count_other": 2618
     },
     {
       "word": "książki",
-      "z_score": 5.78,
-      "log_odds": 2.561,
-      "count_party": 13,
-      "count_other": 7
+      "z_score": 7.45,
+      "log_odds": 2.475,
+      "count_party": 16,
+      "count_other": 17
+    },
+    {
+      "word": "podatki",
+      "z_score": 7.1,
+      "log_odds": 0.595,
+      "count_party": 104,
+      "count_other": 1068
+    },
+    {
+      "word": "wydajemy",
+      "z_score": 7.05,
+      "log_odds": 1.7,
+      "count_party": 21,
+      "count_other": 53
     },
     {
       "word": "konopie",
-      "z_score": 5.78,
-      "log_odds": 3.05,
+      "z_score": 6.91,
+      "log_odds": 2.769,
       "count_party": 13,
-      "count_other": 4
+      "count_other": 10
     },
     {
-      "word": "tys",
-      "z_score": 5.66,
-      "log_odds": 0.455,
-      "count_party": 139,
-      "count_other": 832
+      "word": "zadłużania",
+      "z_score": 6.89,
+      "log_odds": 1.775,
+      "count_party": 19,
+      "count_other": 44
     },
     {
-      "word": "deficyt",
-      "z_score": 5.63,
-      "log_odds": 1.149,
-      "count_party": 29,
-      "count_other": 75
+      "word": "house",
+      "z_score": 6.61,
+      "log_odds": 2.696,
+      "count_party": 12,
+      "count_other": 10
+    },
+    {
+      "word": "tymczasowo",
+      "z_score": 6.41,
+      "log_odds": 2.94,
+      "count_party": 11,
+      "count_other": 7
     },
     {
       "word": "pracy",
-      "z_score": 5.63,
-      "log_odds": 0.441,
-      "count_party": 146,
-      "count_other": 891
+      "z_score": 6.39,
+      "log_odds": 0.325,
+      "count_party": 233,
+      "count_other": 3711
+    },
+    {
+      "word": "zarabiają",
+      "z_score": 6.25,
+      "log_odds": 1.068,
+      "count_party": 32,
+      "count_other": 172
+    },
+    {
+      "word": "sprawiedliwość",
+      "z_score": 6.12,
+      "log_odds": 0.532,
+      "count_party": 93,
+      "count_other": 1052
+    },
+    {
+      "word": "podwyżka",
+      "z_score": 6.04,
+      "log_odds": 1.043,
+      "count_party": 31,
+      "count_other": 172
+    },
+    {
+      "word": "podwyższenie",
+      "z_score": 5.97,
+      "log_odds": 1.125,
+      "count_party": 27,
+      "count_other": 135
     }
   ]
 }

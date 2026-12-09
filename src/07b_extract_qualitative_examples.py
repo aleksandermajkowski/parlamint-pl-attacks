@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 
 
-def pick_best(sub: pd.DataFrame, max_chars: int = 230, min_chars: int = 90):
+def pick_best(sub: pd.DataFrame, max_chars: int = 165, min_chars: int = 75):
     c = sub[
         (sub["text"].str.len() >= min_chars)
         & (sub["text"].str.len() <= max_chars)
@@ -21,7 +21,7 @@ def pick_best(sub: pd.DataFrame, max_chars: int = 230, min_chars: int = 90):
         & (sub["text"].str.contains(r"[.?!]$"))
     ]
     if len(c) == 0:
-        c = sub[(sub["text"].str.len() >= min_chars) & (sub["text"].str.len() <= max_chars)]
+        c = sub[(sub["text"].str.len() >= min_chars) & (sub["text"].str.len() <= 210) & (sub["text"].str.contains(r"[.?!]$"))]
     if len(c) == 0:
         c = sub.sort_values(by="n_words")
     if len(c) == 0:
@@ -36,7 +36,7 @@ def pick_best(sub: pd.DataFrame, max_chars: int = 230, min_chars: int = 90):
         "topic": str(row["topic_group"]),
         "cel": str(row["cel_refined"]),
         "podmiot": str(row["podmiot"]),
-        "text": str(row["text"])[:260],
+        "text": str(row["text"]),
     }
 
 

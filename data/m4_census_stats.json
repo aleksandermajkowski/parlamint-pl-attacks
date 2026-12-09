@@ -1,0 +1,22 @@
+{
+  "processed": 84904,
+  "failed": 0,
+  "tokens_in": 23197919,
+  "tokens_out": 4794819,
+  "cost_usd": 3.5729824774299925,
+  "elapsed_s": 424.48,
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "slug": "m4_deepseek_v4_1_flash",
+  "coverage_n": 114960,
+  "total_census_n": 114960,
+  "coverage_pct": 100.0,
+  "positive_rates_pct": {
+    "atk": 43.23,
+    "emo": 24.2,
+    "aut": 26.02,
+    "mko": 15.31,
+    "odw": 5.42,
+    "uni": 1.78,
+    "leg": 33.62
+  }
+}

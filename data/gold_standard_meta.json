@@ -1,0 +1,144 @@
+{
+  "n_gold": 600,
+  "n_unanimous_atk": 509,
+  "pct_unanimous_atk": 84.83,
+  "n_opus_adjudicated": 95,
+  "gold_positive_rates_pct": {
+    "atk": 44.83,
+    "emo": 35.67,
+    "aut": 29.67,
+    "mko": 17.0,
+    "odw": 1.33,
+    "uni": 0.5,
+    "leg": 26.33
+  },
+  "reliability_3flagships": {
+    "atk": {
+      "fleiss_kappa": 0.7968,
+      "krippendorff_alpha": 0.797,
+      "unanimous_3of3_pct": 84.83,
+      "kappa_sonnet_vs_gpt41": 0.7539,
+      "kappa_sonnet_vs_gemini38": 0.8168,
+      "kappa_gpt41_vs_gemini38": 0.8217,
+      "rates_pct": {
+        "claude_sonnet_5_5": 50.7,
+        "gpt_4_1": 42.0,
+        "gemini_3_8_flash": 47.2
+      }
+    },
+    "emo": {
+      "fleiss_kappa": 0.71,
+      "krippendorff_alpha": 0.7102,
+      "unanimous_3of3_pct": 80.17,
+      "kappa_sonnet_vs_gpt41": 0.6798,
+      "kappa_sonnet_vs_gemini38": 0.7166,
+      "kappa_gpt41_vs_gemini38": 0.7362,
+      "rates_pct": {
+        "claude_sonnet_5_5": 28.7,
+        "gpt_4_1": 36.5,
+        "gemini_3_8_flash": 40.3
+      }
+    },
+    "aut": {
+      "fleiss_kappa": 0.6509,
+      "krippendorff_alpha": 0.6511,
+      "unanimous_3of3_pct": 77.67,
+      "kappa_sonnet_vs_gpt41": 0.5817,
+      "kappa_sonnet_vs_gemini38": 0.6905,
+      "kappa_gpt41_vs_gemini38": 0.684,
+      "rates_pct": {
+        "claude_sonnet_5_5": 24.7,
+        "gpt_4_1": 34.7,
+        "gemini_3_8_flash": 33.2
+      }
+    },
+    "mko": {
+      "fleiss_kappa": 0.5613,
+      "krippendorff_alpha": 0.5616,
+      "unanimous_3of3_pct": 81.0,
+      "kappa_sonnet_vs_gpt41": 0.4921,
+      "kappa_sonnet_vs_gemini38": 0.747,
+      "kappa_gpt41_vs_gemini38": 0.4392,
+      "rates_pct": {
+        "claude_sonnet_5_5": 17.2,
+        "gpt_4_1": 16.3,
+        "gemini_3_8_flash": 19.0
+      }
+    },
+    "odw": {
+      "fleiss_kappa": 0.491,
+      "krippendorff_alpha": 0.4912,
+      "unanimous_3of3_pct": 97.33,
+      "kappa_sonnet_vs_gpt41": 0.4503,
+      "kappa_sonnet_vs_gemini38": 0.6203,
+      "kappa_gpt41_vs_gemini38": 0.4465,
+      "rates_pct": {
+        "claude_sonnet_5_5": 1.7,
+        "gpt_4_1": 2.7,
+        "gemini_3_8_flash": 1.0
+      }
+    },
+    "uni": {
+      "fleiss_kappa": 0.2553,
+      "krippendorff_alpha": 0.2557,
+      "unanimous_3of3_pct": 97.67,
+      "kappa_sonnet_vs_gpt41": 0.3232,
+      "kappa_sonnet_vs_gemini38": 0.1976,
+      "kappa_gpt41_vs_gemini38": 0.1976,
+      "rates_pct": {
+        "claude_sonnet_5_5": 1.5,
+        "gpt_4_1": 1.5,
+        "gemini_3_8_flash": 0.2
+      }
+    },
+    "leg": {
+      "fleiss_kappa": 0.6066,
+      "krippendorff_alpha": 0.6068,
+      "unanimous_3of3_pct": 77.17,
+      "kappa_sonnet_vs_gpt41": 0.6056,
+      "kappa_sonnet_vs_gemini38": 0.6365,
+      "kappa_gpt41_vs_gemini38": 0.5794,
+      "rates_pct": {
+        "claude_sonnet_5_5": 31.5,
+        "gpt_4_1": 24.5,
+        "gemini_3_8_flash": 22.7
+      }
+    }
+  },
+  "costs": {
+    "claude_sonnet_5_5": {
+      "processed": 600,
+      "failed": 0,
+      "tokens_in": 305062,
+      "tokens_out": 47951,
+      "cost_usd": 1.089634,
+      "elapsed_s": 27.44,
+      "model": "anthropic/claude-sonnet-5.5"
+    },
+    "gpt_4_1": {
+      "processed": 600,
+      "failed": 0,
+      "tokens_in": 199031,
+      "tokens_out": 32360,
+      "cost_usd": 0.6569420000000004,
+      "elapsed_s": 34.03,
+      "model": "openai/gpt-4.1"
+    },
+    "gemini_3_8_flash": {
+      "processed": 600,
+      "failed": 0,
+      "tokens_in": 188618,
+      "tokens_out": 42555,
+      "cost_usd": 0.30104474999999997,
+      "elapsed_s": 81.18,
+      "model": "google/gemini-3.8-flash"
+    },
+    "claude_opus_5_5_adjudicator": {
+      "processed": 94,
+      "failed": 1,
+      "cost_usd": 1.229092,
+      "elapsed_s": 70.12
+    },
+    "total_gold_upgrade_usd": 3.2767
+  }
+}

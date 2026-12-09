@@ -16,8 +16,10 @@ data/*.parquet
 data/*.npz
 data/*.jsonl
 data/rq1_llm_preds/
+data/gold_frontier_preds/
 
 # Logs & generated HTML/preview PNGs
 logs/
 presentation/slides.html
+presentation/slides_v2.html
 presentation/slide_previews/

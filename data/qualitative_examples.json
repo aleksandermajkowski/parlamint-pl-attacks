@@ -1,47 +1,47 @@
 {
   "econ_ko_vs_gov": {
-    "seg_id": "seg21949",
-    "date": "2015-12-29",
+    "seg_id": "seg12510",
+    "date": "2015-12-16",
     "body": "Sejm",
     "party": "KO",
-    "speaker": "Neumann, Sławomir",
+    "speaker": "Leszczyna, Izabela",
     "topic": "gospodarka",
-    "cel": "partia_pis",
+    "cel": "rzad_obecny",
     "podmiot": "",
-    "text": "Chcielibyśmy pracować raczej nad budżetem, bo my zgłosimy poprawki i będziemy starali się go naprawić, naprawić to, co zepsuliście po tym dobrym budżecie Platformy."
+    "text": "Ja wiem, że państwo w ogóle nie rozumiecie, co to znaczy wiarygodność Polski i reputacja finansowa."
   },
   "econ_pis_vs_prev": {
-    "seg_id": "seg8770",
-    "date": "2015-12-09",
+    "seg_id": "seg525",
+    "date": "2015-11-12",
     "body": "Sejm",
     "party": "PiS",
-    "speaker": "Wójcik, Michał",
+    "speaker": "Kopacz, Ewa",
     "topic": "gospodarka",
-    "cel": "partia_ko",
-    "podmiot": "Platforma",
-    "text": "I sprawa druga. Jaka jest średnia wieku życia w Polsce? Czy to są 73 lata? Jeżeli tak, to mężczyzna, gdyby przyjąć propozycję Platformy, ile by żył średnio? 6 lat."
+    "cel": "poprzednie_rzady",
+    "podmiot": "",
+    "text": "Kilka przykładów. Kiedy w 2005 r. przejęliście władzę, było 371 żłobków. Kiedy ją oddawaliście, było 373. Przybyło ich raptem dwa. Teraz mamy 1800."
   },
   "fp_vs_ue": {
-    "seg_id": "seg82817",
-    "date": "2016-05-20",
+    "seg_id": "seg32446",
+    "date": "2016-01-28",
     "body": "Sejm",
     "party": "PiS",
-    "speaker": "Szydło, Beata",
+    "speaker": "Chruszcz, Sylwester",
     "topic": "polityka_zagraniczna",
     "cel": "ue_zagranica",
-    "podmiot": "Komisja Europejska",
-    "text": "I powtórzę jeszcze raz. To nie Polska ma problem z Komisją Europejską, ale Komisja Europejska sama ze sobą."
+    "podmiot": "Merkel",
+    "text": "Już na końcu chciałbym podkreślić, że prezydencja luksemburska nie powstrzymała zgubnej polityki herzlich willkommen pani kanclerz Merkel. Kompletnie nie."
   },
   "fp_non_attack_leg": {
-    "seg_id": "seg82483",
-    "date": "2016-05-20",
-    "body": "Sejm",
+    "seg_id": "seg489434",
+    "date": "2016-02-18",
+    "body": "Senat",
     "party": "PiS",
-    "speaker": "Szydło, Beata",
+    "speaker": "Jackowski, Jan Maria",
     "topic": "polityka_zagraniczna",
     "cel": "brak",
     "podmiot": "",
-    "text": "Suwerenność Polski jest zapisana w konstytucji, jest zapisana w jej preambule, ale też w wielu innych artykułach. Ale też suwerenność Polski..."
+    "text": "Uchwała o zgodnej treści została przyjęta przez Zgromadzenie Narodowe Węgier, Sejm Rzeczypospolitej Polskiej oraz Senat Rzeczypospolitej Polskiej”."
   },
   "homeless_atk": {
     "seg_id": "seg312729",
@@ -55,14 +55,14 @@
     "text": "Nasuwa się jeszcze jedno pytanie: Skoro tak nam zależy na ograniczaniu bezdomności, to czy drogą do tego są eksmisje do pomieszczeń tymczasowych?"
   },
   "homeless_emo_aut": {
-    "seg_id": "seg117497",
-    "date": "2016-09-05",
+    "seg_id": "seg850623",
+    "date": "2021-07-08",
     "body": "Sejm",
-    "party": "KO",
-    "speaker": "Lubnauer, Katarzyna",
+    "party": "Inni",
+    "speaker": "Płonka, Elżbieta",
     "topic": "inne",
     "cel": "brak",
     "podmiot": "",
-    "text": "Angażował się on również w ochronę osób dyskryminowanych i odrzuconych - seniorów, bezdomnych, inwalidów, osób o nietradycyjnych orientacjach seksualnych czy wyznawców islamu. Walczył o obronę osób bezdomnych."
+    "text": "Gdzie jest zatem prawo dziecka do tego, by mogło być bezpieczne i kochane i by nie było tak naprawdę bezdomne?"
   }
 }

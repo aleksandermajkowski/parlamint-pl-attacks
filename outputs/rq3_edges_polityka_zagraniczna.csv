@@ -1,10 +1,13 @@
 source,target,n_attacks,weighted_attacks,share_of_source_pct
-KO / PO,Rząd / PiS,703,3037.5224000000003,91.42
-KO / PO,UE / Zagranica,32,138.2656,4.16
-KO / PO,Opozycja ogólnie,13,56.1704,1.69
-KO / PO,Inne,9,38.8872,1.17
-KO / PO,Poprzednie rządy,8,34.5664,1.04
-KO / PO,Konfederacja,4,17.2832,0.52
+KO / PO,Rząd / PiS,3201,3201.0,92.73
+KO / PO,UE / Zagranica,140,140.0,4.06
+KO / PO,Opozycja ogólnie,31,31.0,0.9
+KO / PO,Poprzednie rządy,31,31.0,0.9
+KO / PO,Inne,30,30.0,0.87
+KO / PO,Konfederacja,10,10.0,0.29
+KO / PO,Kukiz'15,6,6.0,0.17
+KO / PO,Lewica,2,2.0,0.06
+KO / PO,KO / PO,1,1.0,0.03
 KP-PSL,Rząd / PiS,513,513.0,89.37
 KP-PSL,UE / Zagranica,34,34.0,5.92
 KP-PSL,Poprzednie rządy,10,10.0,1.74
@@ -35,12 +38,13 @@ Lewica,Opozycja ogólnie,7,7.0,1.97
 Lewica,Poprzednie rządy,7,7.0,1.97
 Lewica,Inne,5,5.0,1.4
 Lewica,KO / PO,1,1.0,0.28
-Rząd / PiS,UE / Zagranica,145,945.168,34.04
-Rząd / PiS,Opozycja ogólnie,135,879.9839999999999,31.69
-Rząd / PiS,KO / PO,50,325.91999999999996,11.74
-Rząd / PiS,Poprzednie rządy,46,299.8464,10.8
-Rząd / PiS,Rząd / PiS,24,156.4416,5.63
-Rząd / PiS,Inne,22,143.4048,5.16
-Rząd / PiS,KP-PSL,2,13.0368,0.47
-Rząd / PiS,Konfederacja,1,6.5184,0.23
-Rząd / PiS,Lewica,1,6.5184,0.23
+Rząd / PiS,UE / Zagranica,1000,1000.0,35.83
+Rząd / PiS,Opozycja ogólnie,920,920.0,32.96
+Rząd / PiS,KO / PO,341,341.0,12.22
+Rząd / PiS,Poprzednie rządy,311,311.0,11.14
+Rząd / PiS,Rząd / PiS,95,95.0,3.4
+Rząd / PiS,Inne,78,78.0,2.79
+Rząd / PiS,Lewica,20,20.0,0.72
+Rząd / PiS,KP-PSL,12,12.0,0.43
+Rząd / PiS,Konfederacja,8,8.0,0.29
+Rząd / PiS,Kukiz'15,6,6.0,0.21

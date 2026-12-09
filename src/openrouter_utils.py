@@ -77,7 +77,11 @@ Zwróć WYŁĄCZNIE poprawny JSON (bez komentarzy i markdown) w formacie:
 # Reference USD prices per 1M tokens (fallback if OpenRouter omits usage.cost)
 MODEL_PRICES = {
     "anthropic/claude-haiku-5.5": (0.10, 0.50),
+    "anthropic/claude-sonnet-5.5": (2.00, 10.00),
+    "anthropic/claude-opus-5.5": (4.00, 20.00),
+    "openai/gpt-4.1": (2.00, 8.00),
     "openai/gpt-4.1-mini": (0.40, 1.60),
+    "google/gemini-3.8-flash": (0.825, 4.125),
     "google/gemini-3-flash-preview": (0.50, 3.00),
     "google/gemini-2.5-flash-lite": (0.10, 0.40),
     "qwen/qwen3.7-flash": (0.03, 0.13),
@@ -89,6 +93,9 @@ MODEL_PRICES = {
 
 MODEL_EXTRA_PARAMS = {
     "anthropic/claude-haiku-5.5": {"reasoning": {"effort": "none"}},
+    "anthropic/claude-sonnet-5.5": {"reasoning": {"effort": "low"}},
+    "anthropic/claude-opus-5.5": {"reasoning": {"effort": "low"}},
+    "google/gemini-3.8-flash": {"reasoning": {"effort": "minimal"}},
     "google/gemini-3-flash-preview": {"reasoning": {"effort": "minimal"}},
     "qwen/qwen3.7-flash": {"reasoning": {"effort": "none"}},
     "deepseek/deepseek-v4.1-flash-1017": {"reasoning": {"effort": "none"}},
