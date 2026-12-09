@@ -1,0 +1,7 @@
+{
+  "model": "baai/bge-m3",
+  "n_segments": 30056,
+  "dim": 1024,
+  "tokens": 3814547,
+  "cost_usd": 0.03815
+}

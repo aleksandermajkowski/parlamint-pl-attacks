@@ -1,0 +1,23 @@
+# Virtual environment & Python cache
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Secrets & environment
+.env
+.env.*
+
+# Raw ParlaMint corpus & heavy intermediate artifacts (re-downloadable from CLARIN.SI)
+data/ParlaMint-PL.tgz
+data/ParlaMint-PL.TEI/
+data/ParlaMint-PL.txt/
+data/*.parquet
+data/*.npz
+data/*.jsonl
+data/rq1_llm_preds/
+
+# Logs & generated HTML/preview PNGs
+logs/
+presentation/slides.html
+presentation/slide_previews/

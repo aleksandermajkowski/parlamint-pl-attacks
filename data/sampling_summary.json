@@ -1,0 +1,278 @@
+{
+  "n_working_total": 30056,
+  "n_main_stratified": 29646,
+  "n_homeless_total_in_working": 445,
+  "n_gold": 600,
+  "gold_by_party": {
+    "PiS": 106,
+    "KO": 103,
+    "KP-PSL": 98,
+    "Lewica": 95,
+    "Konfederacja": 92,
+    "Kukiz15": 91,
+    "Inni": 15
+  },
+  "gold_by_topic": {
+    "mieszkalnictwo": 101,
+    "zdrowie": 98,
+    "gospodarka": 98,
+    "migracje": 93,
+    "polityka_zagraniczna": 91,
+    "obronnosc": 90,
+    "inne": 29
+  },
+  "cell_stats": [
+    {
+      "party": "PiS",
+      "topic": "gospodarka",
+      "pop_N": 21442,
+      "sample_n": 1250,
+      "weight": 17.1536
+    },
+    {
+      "party": "PiS",
+      "topic": "polityka_zagraniczna",
+      "pop_N": 8148,
+      "sample_n": 1250,
+      "weight": 6.5184
+    },
+    {
+      "party": "PiS",
+      "topic": "obronnosc",
+      "pop_N": 5197,
+      "sample_n": 1250,
+      "weight": 4.1576
+    },
+    {
+      "party": "PiS",
+      "topic": "mieszkalnictwo",
+      "pop_N": 3153,
+      "sample_n": 1250,
+      "weight": 2.5224
+    },
+    {
+      "party": "PiS",
+      "topic": "migracje",
+      "pop_N": 2920,
+      "sample_n": 1250,
+      "weight": 2.336
+    },
+    {
+      "party": "PiS",
+      "topic": "zdrowie",
+      "pop_N": 10007,
+      "sample_n": 1250,
+      "weight": 8.0056
+    },
+    {
+      "party": "KO",
+      "topic": "gospodarka",
+      "pop_N": 22060,
+      "sample_n": 1250,
+      "weight": 17.648
+    },
+    {
+      "party": "KO",
+      "topic": "polityka_zagraniczna",
+      "pop_N": 5401,
+      "sample_n": 1250,
+      "weight": 4.3208
+    },
+    {
+      "party": "KO",
+      "topic": "obronnosc",
+      "pop_N": 2936,
+      "sample_n": 1250,
+      "weight": 2.3488
+    },
+    {
+      "party": "KO",
+      "topic": "mieszkalnictwo",
+      "pop_N": 2467,
+      "sample_n": 1250,
+      "weight": 1.9736
+    },
+    {
+      "party": "KO",
+      "topic": "migracje",
+      "pop_N": 1344,
+      "sample_n": 1250,
+      "weight": 1.0752
+    },
+    {
+      "party": "KO",
+      "topic": "zdrowie",
+      "pop_N": 8598,
+      "sample_n": 1250,
+      "weight": 6.8784
+    },
+    {
+      "party": "KP-PSL",
+      "topic": "gospodarka",
+      "pop_N": 4164,
+      "sample_n": 1250,
+      "weight": 3.3312
+    },
+    {
+      "party": "KP-PSL",
+      "topic": "polityka_zagraniczna",
+      "pop_N": 1052,
+      "sample_n": 1052,
+      "weight": 1.0
+    },
+    {
+      "party": "KP-PSL",
+      "topic": "obronnosc",
+      "pop_N": 707,
+      "sample_n": 707,
+      "weight": 1.0
+    },
+    {
+      "party": "KP-PSL",
+      "topic": "mieszkalnictwo",
+      "pop_N": 362,
+      "sample_n": 362,
+      "weight": 1.0
+    },
+    {
+      "party": "KP-PSL",
+      "topic": "migracje",
+      "pop_N": 357,
+      "sample_n": 357,
+      "weight": 1.0
+    },
+    {
+      "party": "KP-PSL",
+      "topic": "zdrowie",
+      "pop_N": 1573,
+      "sample_n": 1250,
+      "weight": 1.2584
+    },
+    {
+      "party": "Lewica",
+      "topic": "gospodarka",
+      "pop_N": 2658,
+      "sample_n": 1250,
+      "weight": 2.1264
+    },
+    {
+      "party": "Lewica",
+      "topic": "polityka_zagraniczna",
+      "pop_N": 604,
+      "sample_n": 604,
+      "weight": 1.0
+    },
+    {
+      "party": "Lewica",
+      "topic": "obronnosc",
+      "pop_N": 360,
+      "sample_n": 360,
+      "weight": 1.0
+    },
+    {
+      "party": "Lewica",
+      "topic": "mieszkalnictwo",
+      "pop_N": 383,
+      "sample_n": 383,
+      "weight": 1.0
+    },
+    {
+      "party": "Lewica",
+      "topic": "migracje",
+      "pop_N": 455,
+      "sample_n": 455,
+      "weight": 1.0
+    },
+    {
+      "party": "Lewica",
+      "topic": "zdrowie",
+      "pop_N": 1976,
+      "sample_n": 1250,
+      "weight": 1.5808
+    },
+    {
+      "party": "Konfederacja",
+      "topic": "gospodarka",
+      "pop_N": 1520,
+      "sample_n": 1250,
+      "weight": 1.216
+    },
+    {
+      "party": "Konfederacja",
+      "topic": "polityka_zagraniczna",
+      "pop_N": 634,
+      "sample_n": 634,
+      "weight": 1.0
+    },
+    {
+      "party": "Konfederacja",
+      "topic": "obronnosc",
+      "pop_N": 232,
+      "sample_n": 232,
+      "weight": 1.0
+    },
+    {
+      "party": "Konfederacja",
+      "topic": "mieszkalnictwo",
+      "pop_N": 137,
+      "sample_n": 137,
+      "weight": 1.0
+    },
+    {
+      "party": "Konfederacja",
+      "topic": "migracje",
+      "pop_N": 267,
+      "sample_n": 267,
+      "weight": 1.0
+    },
+    {
+      "party": "Konfederacja",
+      "topic": "zdrowie",
+      "pop_N": 657,
+      "sample_n": 657,
+      "weight": 1.0
+    },
+    {
+      "party": "Kukiz15",
+      "topic": "gospodarka",
+      "pop_N": 1884,
+      "sample_n": 1250,
+      "weight": 1.5072
+    },
+    {
+      "party": "Kukiz15",
+      "topic": "polityka_zagraniczna",
+      "pop_N": 318,
+      "sample_n": 318,
+      "weight": 1.0
+    },
+    {
+      "party": "Kukiz15",
+      "topic": "obronnosc",
+      "pop_N": 170,
+      "sample_n": 170,
+      "weight": 1.0
+    },
+    {
+      "party": "Kukiz15",
+      "topic": "mieszkalnictwo",
+      "pop_N": 137,
+      "sample_n": 137,
+      "weight": 1.0
+    },
+    {
+      "party": "Kukiz15",
+      "topic": "migracje",
+      "pop_N": 47,
+      "sample_n": 47,
+      "weight": 1.0
+    },
+    {
+      "party": "Kukiz15",
+      "topic": "zdrowie",
+      "pop_N": 267,
+      "sample_n": 267,
+      "weight": 1.0
+    }
+  ]
+}

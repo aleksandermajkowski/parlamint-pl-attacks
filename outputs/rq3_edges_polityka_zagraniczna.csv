@@ -1,0 +1,46 @@
+source,target,n_attacks,weighted_attacks,share_of_source_pct
+KO / PO,Rząd / PiS,703,3037.5224000000003,91.42
+KO / PO,UE / Zagranica,32,138.2656,4.16
+KO / PO,Opozycja ogólnie,13,56.1704,1.69
+KO / PO,Inne,9,38.8872,1.17
+KO / PO,Poprzednie rządy,8,34.5664,1.04
+KO / PO,Konfederacja,4,17.2832,0.52
+KP-PSL,Rząd / PiS,513,513.0,89.37
+KP-PSL,UE / Zagranica,34,34.0,5.92
+KP-PSL,Poprzednie rządy,10,10.0,1.74
+KP-PSL,Opozycja ogólnie,9,9.0,1.57
+KP-PSL,Inne,5,5.0,0.87
+KP-PSL,KO / PO,1,1.0,0.17
+KP-PSL,Kukiz'15,1,1.0,0.17
+KP-PSL,Lewica,1,1.0,0.17
+Konfederacja,Rząd / PiS,286,286.0,56.97
+Konfederacja,UE / Zagranica,119,119.0,23.71
+Konfederacja,Opozycja ogólnie,35,35.0,6.97
+Konfederacja,Poprzednie rządy,23,23.0,4.58
+Konfederacja,Lewica,17,17.0,3.39
+Konfederacja,Inne,12,12.0,2.39
+Konfederacja,KO / PO,8,8.0,1.59
+Konfederacja,KP-PSL,1,1.0,0.2
+Konfederacja,Konfederacja,1,1.0,0.2
+Kukiz'15,Rząd / PiS,132,132.0,77.65
+Kukiz'15,UE / Zagranica,12,12.0,7.06
+Kukiz'15,Opozycja ogólnie,11,11.0,6.47
+Kukiz'15,Poprzednie rządy,7,7.0,4.12
+Kukiz'15,Inne,4,4.0,2.35
+Kukiz'15,KO / PO,4,4.0,2.35
+Lewica,Rząd / PiS,290,290.0,81.46
+Lewica,UE / Zagranica,38,38.0,10.67
+Lewica,Konfederacja,8,8.0,2.25
+Lewica,Opozycja ogólnie,7,7.0,1.97
+Lewica,Poprzednie rządy,7,7.0,1.97
+Lewica,Inne,5,5.0,1.4
+Lewica,KO / PO,1,1.0,0.28
+Rząd / PiS,UE / Zagranica,145,945.168,34.04
+Rząd / PiS,Opozycja ogólnie,135,879.9839999999999,31.69
+Rząd / PiS,KO / PO,50,325.91999999999996,11.74
+Rząd / PiS,Poprzednie rządy,46,299.8464,10.8
+Rząd / PiS,Rząd / PiS,24,156.4416,5.63
+Rząd / PiS,Inne,22,143.4048,5.16
+Rząd / PiS,KP-PSL,2,13.0368,0.47
+Rząd / PiS,Konfederacja,1,6.5184,0.23
+Rząd / PiS,Lewica,1,6.5184,0.23

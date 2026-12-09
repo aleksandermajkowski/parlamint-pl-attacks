@@ -1,0 +1,21 @@
+{
+  "processed": 29456,
+  "failed": 0,
+  "tokens_in": 7453791,
+  "tokens_out": 2568631,
+  "cost_usd": 0.5575357600000004,
+  "elapsed_s": 388.04,
+  "model": "qwen/qwen3.7-flash",
+  "slug": "m4_qwen3_7_flash",
+  "coverage_n": 30056,
+  "total_working_n": 30056,
+  "positive_rates_pct": {
+    "atk": 41.45,
+    "emo": 22.08,
+    "aut": 15.74,
+    "mko": 10.44,
+    "odw": 4.39,
+    "uni": 1.45,
+    "leg": 20.74
+  }
+}

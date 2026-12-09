@@ -1,0 +1,48 @@
+{
+  "total_non_chair_segments": 633675,
+  "total_non_chair_utterances": 122443,
+  "segments_ge15_words": 429177,
+  "target_topics_ge15_words": 145849,
+  "target_topics_major_parties_ge15_words": 114594,
+  "homeless_strict_all_ge15": 445,
+  "homeless_broad_all_ge15": 596,
+  "by_topic_group_ge15": {
+    "gospodarka": 68912,
+    "zdrowie": 30127,
+    "polityka_zagraniczna": 19496,
+    "obronnosc": 11673,
+    "mieszkalnictwo": 8518,
+    "migracje": 7123
+  },
+  "by_party_major_in_target_ge15": {
+    "PiS": 50867,
+    "KO": 42806,
+    "Inni": 31255,
+    "KP-PSL": 8215,
+    "Lewica": 6436,
+    "Konfederacja": 3447,
+    "Kukiz15": 2823
+  },
+  "by_party_raw_in_target_ge15": {
+    "PiS": 44679,
+    "KO": 42372,
+    "-": 36630,
+    "KP-PSL": 8215,
+    "Lewica": 6397,
+    "Konfederacja": 3447,
+    "Kukiz15": 2538,
+    "UPR": 809,
+    "Teraz": 639,
+    "PrzywrócićPrawo": 123
+  },
+  "by_year_in_target_ge15": {
+    "2015": 3762,
+    "2016": 26603,
+    "2017": 25383,
+    "2018": 20417,
+    "2019": 13195,
+    "2020": 21307,
+    "2021": 22774,
+    "2022": 12408
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "n_silver": 600,
+  "n_tiebreak": 314,
+  "inter_judge_refA_vs_refB": {
+    "atk": {
+      "kappa": 0.564,
+      "agreement_pct": 78.0,
+      "f1_a_vs_b": 0.7295,
+      "pos_rate_a": 51.17,
+      "pos_rate_b": 30.17
+    },
+    "emo": {
+      "kappa": 0.6323,
+      "agreement_pct": 83.0,
+      "f1_a_vs_b": 0.765,
+      "pos_rate_a": 37.83,
+      "pos_rate_b": 34.5
+    },
+    "aut": {
+      "kappa": 0.5188,
+      "agreement_pct": 78.83,
+      "f1_a_vs_b": 0.6752,
+      "pos_rate_a": 31.0,
+      "pos_rate_b": 34.17
+    },
+    "mko": {
+      "kappa": 0.4749,
+      "agreement_pct": 82.83,
+      "f1_a_vs_b": 0.583,
+      "pos_rate_a": 20.83,
+      "pos_rate_b": 20.33
+    },
+    "odw": {
+      "kappa": 0.2996,
+      "agreement_pct": 91.17,
+      "f1_a_vs_b": 0.3457,
+      "pos_rate_a": 7.83,
+      "pos_rate_b": 5.67
+    },
+    "uni": {
+      "kappa": 0.3629,
+      "agreement_pct": 90.17,
+      "f1_a_vs_b": 0.4158,
+      "pos_rate_a": 7.5,
+      "pos_rate_b": 9.33
+    },
+    "leg": {
+      "kappa": 0.6441,
+      "agreement_pct": 85.17,
+      "f1_a_vs_b": 0.7493,
+      "pos_rate_a": 28.67,
+      "pos_rate_b": 30.5
+    }
+  },
+  "silver_positive_rates_pct": {
+    "atk": 45.67,
+    "emo": 35.0,
+    "aut": 28.0,
+    "mko": 18.5,
+    "odw": 2.67,
+    "uni": 3.67,
+    "leg": 24.83
+  },
+  "cost_log": {
+    "ref_claude_haiku_5_5": {
+      "processed": 600,
+      "failed": 0,
+      "tokens_in": 305281,
+      "tokens_out": 47760,
+      "cost_usd": 0.054408099999999994,
+      "elapsed_s": 11.8,
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    "ref_gpt_4_1_mini": {
+      "processed": 600,
+      "failed": 0,
+      "tokens_in": 199083,
+      "tokens_out": 31590,
+      "cost_usd": 0.13017720000000008,
+      "elapsed_s": 64.58,
+      "model": "openai/gpt-4.1-mini"
+    },
+    "ref_gemini_3_flash_tiebreak": {
+      "processed": 314,
+      "failed": 0,
+      "tokens_in": 100441,
+      "tokens_out": 32881,
+      "cost_usd": 0.14886349999999995,
+      "elapsed_s": 15.05,
+      "model": "google/gemini-3-flash-preview"
+    },
+    "m4_qwen3_7_flash": {
+      "processed": 600,
+      "failed": 0,
+      "tokens_in": 175668,
+      "tokens_out": 53179,
+      "cost_usd": 0.012183309999999992,
+      "elapsed_s": 22.15,
+      "model": "qwen/qwen3.7-flash"
+    },
+    "m4_deepseek_v4_1_flash": {
+      "processed": 600,
+      "failed": 0,
+      "tokens_in": 190972,
+      "tokens_out": 34089,
+      "cost_usd": 0.03097635695200001,
+      "elapsed_s": 12.52,
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    "m4_gemini_2_5_flash_lite": {
+      "processed": 600,
+      "failed": 0,
+      "tokens_in": 172736,
+      "tokens_out": 49871,
+      "cost_usd": 0.03722200000000001,
+      "elapsed_s": 6.98,
+      "model": "google/gemini-2.5-flash-lite"
+    },
+    "m4_gpt_4o_mini": {
+      "processed": 600,
+      "failed": 0,
+      "tokens_in": 186844,
+      "tokens_out": 31541,
+      "cost_usd": 0.046288799999999984,
+      "elapsed_s": 50.99,
+      "model": "openai/gpt-4o-mini"
+    }
+  },
+  "total_stage3_cost_usd": 0.4601
+}

@@ -1,0 +1,68 @@
+{
+  "econ_ko_vs_gov": {
+    "seg_id": "seg21949",
+    "date": "2015-12-29",
+    "body": "Sejm",
+    "party": "KO",
+    "speaker": "Neumann, Sławomir",
+    "topic": "gospodarka",
+    "cel": "partia_pis",
+    "podmiot": "",
+    "text": "Chcielibyśmy pracować raczej nad budżetem, bo my zgłosimy poprawki i będziemy starali się go naprawić, naprawić to, co zepsuliście po tym dobrym budżecie Platformy."
+  },
+  "econ_pis_vs_prev": {
+    "seg_id": "seg8770",
+    "date": "2015-12-09",
+    "body": "Sejm",
+    "party": "PiS",
+    "speaker": "Wójcik, Michał",
+    "topic": "gospodarka",
+    "cel": "partia_ko",
+    "podmiot": "Platforma",
+    "text": "I sprawa druga. Jaka jest średnia wieku życia w Polsce? Czy to są 73 lata? Jeżeli tak, to mężczyzna, gdyby przyjąć propozycję Platformy, ile by żył średnio? 6 lat."
+  },
+  "fp_vs_ue": {
+    "seg_id": "seg82817",
+    "date": "2016-05-20",
+    "body": "Sejm",
+    "party": "PiS",
+    "speaker": "Szydło, Beata",
+    "topic": "polityka_zagraniczna",
+    "cel": "ue_zagranica",
+    "podmiot": "Komisja Europejska",
+    "text": "I powtórzę jeszcze raz. To nie Polska ma problem z Komisją Europejską, ale Komisja Europejska sama ze sobą."
+  },
+  "fp_non_attack_leg": {
+    "seg_id": "seg82483",
+    "date": "2016-05-20",
+    "body": "Sejm",
+    "party": "PiS",
+    "speaker": "Szydło, Beata",
+    "topic": "polityka_zagraniczna",
+    "cel": "brak",
+    "podmiot": "",
+    "text": "Suwerenność Polski jest zapisana w konstytucji, jest zapisana w jej preambule, ale też w wielu innych artykułach. Ale też suwerenność Polski..."
+  },
+  "homeless_atk": {
+    "seg_id": "seg312729",
+    "date": "2018-02-07",
+    "body": "Sejm",
+    "party": "KO",
+    "speaker": "Stępień, Elżbieta",
+    "topic": "mieszkalnictwo",
+    "cel": "rzad_obecny",
+    "podmiot": "",
+    "text": "Nasuwa się jeszcze jedno pytanie: Skoro tak nam zależy na ograniczaniu bezdomności, to czy drogą do tego są eksmisje do pomieszczeń tymczasowych?"
+  },
+  "homeless_emo_aut": {
+    "seg_id": "seg117497",
+    "date": "2016-09-05",
+    "body": "Sejm",
+    "party": "KO",
+    "speaker": "Lubnauer, Katarzyna",
+    "topic": "inne",
+    "cel": "brak",
+    "podmiot": "",
+    "text": "Angażował się on również w ochronę osób dyskryminowanych i odrzuconych - seniorów, bezdomnych, inwalidów, osób o nietradycyjnych orientacjach seksualnych czy wyznawców islamu. Walczył o obronę osób bezdomnych."
+  }
+}
