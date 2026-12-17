@@ -1,215 +1,221 @@
-# Skrypt mówiony do prezentacji — *Kto, kogo atakuje? (ParlaMint-PL 5.0)*
+# Skrypt do prezentacji — *Kto, kogo atakuje? (ParlaMint-PL 5.0)*
 
-**Styl:** naturalna pogadanka (do czytania 1:1 jak lektor, bez sztywnej gadki)  
-**Łączny czas:** ~10–11 minut + Q&A  
-**Prezentacja:** `presentation/Kto_kogo_atakuje_ParlaMint_PL.pdf` (16 slajdów)
+**Styl:** naturalny język mówiony na prezentację / seminarium (czytelny 1:1 bez sztucznego tonu i bez slangu)  
+**Łączny czas:** ok. 11 minut + Q&A  
+**Slajdy:** `presentation/Kto_kogo_atakuje_ParlaMint_PL.pdf` (16 slajdów)
 
 ---
 
 ## Slajd 1 — Okładka — Kto, kogo atakuje? `(0:30)`
-*Uśmiech, luźny start, bez sztywnego wstępu.*
+*Spokojny, pewny start.*
 
-Cześć, dzień dobry. Więc tak — zrobiliśmy z Kamilem projekt o tym, yyy, kto kogo atakuje w polskim Sejmie. Bo chyba każdy jak sobie czasem puści jakieś wyrywki z obrad, to ma wrażenie, że tam się w ogóle nie dyskutuje o ustawach, tylko wszyscy na siebie naskakują. No i chcieliśmy sprawdzić na twardych danych, jak to faktycznie wygląda — kto ciśnie najczęściej, o co się najbardziej kłócą i w kogo dokładnie celują.
+Dzień dobry. W naszym projekcie z Kamilem postanowiliśmy sprawdzić na twardych danych, jak naprawdę wygląda dyskurs w polskim parlamencie — kto najczęściej atakuje przeciwników, w jakich tematach i dokładnie kogo bierze na cel.
+
+Zamiast opierać się na wrażeniu z krótkich urywków w mediach, przeanalizowaliśmy wszystkie merytoryczne akapity z obrad Sejmu i Senatu z lat 2015–2022 w sześciu kluczowych tematach — łącznie prawie sto piętnaście tysięcy fragmentów.
 
 ---
 
 ## Slajd 2 — Pytania badawcze (RQ1–RQ3) `(0:45)`
-*Wskaż po kolei trzy kolumny: RQ1, RQ2, RQ3.*
+*Wskaż po kolei trzy kolumny na ekranie.*
 
-A więc podzieliliśmy to sobie na trzy rzeczy. Od razu powiem, że odpuściliśmy te programy wyborcze z pierwotnego opisu, żeby się nie rozdrabniać i zrobić sam parlament porządnie.
+Cały projekt podzieliliśmy na trzy pytania badawcze. Od razu dodam, że z pierwotnego opisu świadomie odpuściliśmy RQ4, czyli analizę programów wyborczych, żeby w zamian zejść głębiej w same obrady parlamentarne.
 
-Pierwsze pytanie jest takie bardziej techniczne — chcieliśmy sprawdzić, jakie modele NLP w ogóle dają radę w polskim języku politycznym. Czyli porównaliśmy stare, proste metody z nowymi tanimi modelami językowymi i sprawdziliśmy nie tylko czy są dokładne, ale też czy przypadkiem nie mają jakiegoś dziwnego skrzywienia na korzyść jednej ze stron.
+Pierwsze pytanie jest metodologiczne: które metody NLP — od prostego TF-IDF, przez embeddingi i SetFit, aż po tanie modele językowe — najlepiej wykrywają strategie komunikacyjne w języku polskim, i czy ich błędy rozkładają się równo między partiami.
 
-Drugie pytanie — takie główne o politykę: czy posłowie częściej się gryzą przy gospodarce, czy przy polityce zagranicznej? Nasz pierwszy strzał był taki, że na pewno w gospodarce, bo wiesz — podatki, ceny, portfele ludzi. A zagranica to niby poważne tematy, racja stanu i tak dalej. Zaraz zobaczycie, jak bardzo się pomyliliśmy.
+Drugie pytanie dotyczy samej polityki: czy partie częściej atakują przeciwników w wypowiedziach o gospodarce, czy o polityce zagranicznej — i czy u wszystkich partii wygląda to tak samo. Intuicja była prosta: gospodarka dotyka codziennych spraw wyborców, a polityka zagraniczna powinna być bardziej ponadpartyjna. Zaraz pokażemy, co wyszło w danych.
 
-No i trzecie — kto właściwie po kim jedzie, jak te cele ataku się zmieniają w zależności od tematu i jakich słów każda partia używa, jak już kogoś obsmarowuje.
-
----
-
-## Slajd 3 — Dane, 7 strategii i zestaw testowy (N = 600) `(0:55)`
-*Przejedź wzrokiem po lejku u góry, na końcu wskaż zielony pasek na dole.*
-
-Dobra, skąd wzięliśmy dane. Użyliśmy bazy ParlaMint — to jest po prostu gotowy, otwarty zbiór transkrypcji z polskiego Sejmu i Senatu z lat 2015–2022. Jest tam ponad dwieście dwadzieścia tysięcy wystąpień.
-
-Pierwsze co zrobiliśmy, to wywaliliśmy wszystkich marszałków, bo ich gadanie w stylu „proszę o spokój” albo „czas minął” nic nam nie daje. I pocięliśmy długie przemówienia na pojedyncze akapity, żeby jeden fragment był o jednym temacie — bo jak poseł wyjdzie na mównicę, to potrafi zacząć od budżetu, a skończyć na czymkolwiek.
-
-Z sześciu głównych partii i sześciu tematów wyszło nam prawie sto piętnaście tysięcy takich akapitów. I zamiast brać z tego jakiś mały wycinek, po prostu przepuściliśmy przez model absolutnie wszystkie. Plus osobno wyciągnęliśmy po słowach kluczowych czterysta czterdzieści pięć fragmentów o bezdomności, żeby mieć taki dodatkowy temat do porównania.
-
-W każdym akapicie szukamy siedmiu strategii — głównie czy jest tam atak na kogoś, ale też emocje, powoływanie się na ekspertów, dzielenie na „my kontra oni”, zrzucanie winy, unikanie odpowiedzi i takie chwalenie własnych ustaw.
-
-No i żeby w ogóle móc uczciwie ocenić, które metody działają dobrze, zrobiliśmy sobie zestaw testowy na sześciuset losowych akapitach. Oceniliśmy je trzema mocnymi modelami z różnych firm — Claude’em, GPT i Gemini. W prawie osiemdziesięciu pięciu procentach cała trójka była w stu procentach zgodna, a te dziewięćdziesiąt pięć przypadków, gdzie się kłócili, rozstrzygnął jeszcze osobno najmocniejszy Claude Opus.
+I trzecie pytanie: kto dokładnie kogo atakuje, jak zmieniają się cele ataków między tematami oraz jakimi charakterystycznymi słowami posługuje się każda partia.
 
 ---
 
-## Slajd 4 — RQ1: Która metoda wygrała i ile to kosztuje `(0:45)`
-*Pokaż szare paski u góry, potem czerwony pasek DeepSeeka.*
+## Slajd 3 — Dane, 7 strategii i próba złota (N = 600) `(0:55)`
+*Przejdź wzrokiem po lejku u góry, na koniec wskaż dolny pasek o próbie złotej.*
 
-No dobra, to jak te wszystkie metody wypadły? Tu na górze, na szaro, macie klasykę — zwykłe liczenie słów TF-IDF, potem embeddingi i SetFit. I jak widać, one dochodzą gdzieś do zero siedemdziesiąt pięć F1. Niby coś łapią, ale w Sejmie politycy ciągle rzucają ironią albo pytaniami z podtekstem i proste metody kompletnie na tym wykładają się na twarz.
+Jako danych użyliśmy bazy ParlaMint-PL 5.0 — to otwarty zbiór transkrypcji z obrad polskiego Sejmu i Senatu z lat 2015–2022, łącznie ponad dwieście dwadzieścia osiem tysięcy wystąpień.
 
-A na dole macie tanie modele językowe. Wygrał DeepSeek — ten czerwony pasek — z F1 równym zero dziewięćdziesiąt dwa. I co fajne, to jest jedyny z tych tanich modeli, który naprawdę dobrze ogarnia, czy ktoś atakuje rząd jako taki, czy konkretnie PiS jako partię — prawie osiemdziesiąt procent trafności, gdzie reszta miała po dwadzieścia, trzydzieści.
+Na starcie odfiltrowaliśmy marszałków prowadzących obrady, bo komunikaty porządkowe nie wnoszą treści politycznej, a same przemówienia rozbiliśmy na pojedyncze akapity. Dzięki temu w jednym fragmencie nie mieszają się różne tematy.
 
-No i koszt — to jest w ogóle śmieszna kwota. Jakieś czterdzieści sześć centów za dziesięć tysięcy akapitów. Przepuszczenie wszystkich stu piętnastu tysięcy fragmentów wyszło nas niecałe pięć dolarów, czyli jakieś dwie dyszki.
+Dla sześciu głównych klubów i sześciu grup tematycznych wyszło dokładnie sto czternaście tysięcy pięćset dziewięćdziesiąt cztery akapity. Zamiast losować małą próbkę, przeanalizowaliśmy je wszystkie — plus osobno wyodrębniliśmy po słowach kluczowych czterysta czterdzieści pięć fragmentów o bezdomności jako studium przypadku.
 
----
+W każdym akapicie szukamy wieloetykietowo siedmiu strategii: przede wszystkim ataku na przeciwnika, ale też odwołania do emocji, do autorytetu, podziału my kontra oni, odwracania odpowiedzialności, unikania odpowiedzi oraz legitymizacji własnych działań.
 
-## Slajd 5 — RQ1: Ukryte skrzywienie modeli (bias partyjny) `(0:50)`
-*Wskaż zielony pas na środku, niebieskie kropki (PiS) po prawej i pomarańczowe (Opozycja) po lewej.*
-
-Ale samo F1 to jest połowa historii, bo chcieliśmy zobaczyć, czy te modele mylą się sprawiedliwie, czy może któryś jest, yyy, lekko stronniczy.
-
-I spójrzcie na ten wykres, bo to wyszło mega ciekawie. Niebieska kropka to rządzący PiS, pomarańczowa to opozycja. Ten zielony pas po środku to idealne zero, czyli brak skrzywienia.
-
-U góry wszystkie proste metody — embeddingi, SetFit, TF-IDF — wywalają niebieską kropkę mocno w prawo. Czyli strasznie zawyżają ataki PiS-u, nawet o ponad dwadzieścia punktów procentowych. No bo jak minister z mównicy głośno i emocjonalnie broni własnej ustawy, to prosty klasyfikator myśli sobie: „o, podniesiony ton, na pewno atak!”. A tam nie ma żadnego ataku.
-
-Na dole mamy dokładnie odwrotny problem: GPT-4o-mini i Gemini są takie aż za grzeczne. Jak ktoś z opozycji rzuci jakąś złośliwą ironią, to one tego często nie łapią i zaniżają ataki opozycji o jakieś czternaście punktów.
-
-A w samym środku siedzi DeepSeek — obie kropki praktycznie na zerze, w zielonym polu. Dlatego bez kombinowania użyliśmy właśnie jego na reszcie danych.
+Żeby rzetelnie ocenić różne metody, zbudowaliśmy próbę złotą na sześciuset warstwowo wylosowanych akapitach. Osobno oceniły ją trzy duże modele z różnych laboratoriów — Claude Sonnet, GPT-4.1 i Gemini. W prawie osiemdziesięciu pięciu procentach cała trójka była w pełni zgodna, z Fleiss kappa równym zero osiemdziesiąt, a dziewięćdziesiąt pięć spornych przykładów rozstrzygnął dodatkowo Claude Opus.
 
 ---
 
-## Slajd 6 — H1: Główna niespodzianka (Gospodarka vs Zagranica) `(0:45)`
-*Krótka pauza na ciemnym slajdzie, niech zobaczą 44,1% vs 48,6%.*
+## Slajd 4 — RQ1 — Skuteczność i koszt metod `(0:45)`
+*Porównaj szare paski u góry z czerwonym paskiem DeepSeeka.*
 
-Okej, no to przechodzimy do tej naszej głównej hipotezy — że w gospodarce politycy cisną po sobie bardziej niż w polityce zagranicznej.
+Zobaczmy najpierw wyniki metodologiczne na tej próbie sześciuset akapitów. Wszystkie modele uruchomiliśmy przez zewnętrzne API, bez użycia lokalnego GPU.
 
-I… no wyszło dokładnie odwrotnie. Jak widzicie na górze: w gospodarce atak jest w czterdziestu czterech procentach akapitów, a w polityce zagranicznej w prawie czterdziestu dziewięciu. Cztery i pół punktu więcej na zagranicy.
+U góry, na szaro, mamy klasyczne podejścia: TF-IDF z regresją logistyczną daje F1 na poziomie zero sześćdziesiąt osiem, podobieństwo semantyczne na embeddingach BGE-M3 dochodzi do zero siedemdziesiąt trzy, a pełny klasyfikator liniowy na embeddingach do zero siedemdziesiąt pięć. W debatach sejmowych jest sporo ironii i pytań retorycznych, na których te metody po prostu się gubią.
 
-Na początku myśleliśmy, że może coś nam się rozjechało z etykietami tematów, więc sprawdziliśmy to na cztery różne sposoby — macie to w tym białym boksie na dole. Dorzuciliśmy obronność — dalej to samo. Odfiltrowaliśmy tylko te akapity, gdzie temat był potwierdzony co do pojedynczego paragrafu — różnica wręcz urosła do ponad sześciu i pół punktu. Zlepiliśmy akapity z powrotem w całe przemówienia — dalej więcej na zagranicy. W regresji logistycznej z kontrolą partii i roku też wychodzi to samo. Więc pierwsza hipoteza oficjalnie nie przeszła.
+Z kolei budżetowy model językowy — DeepSeek V4.1 Flash, zaznaczony na czerwono — osiąga F1 równe zero dziewięćdziesiąt dwa i kappa zero osiemdziesiąt sześć, a średnio na wszystkich siedmiu strategiach zero siedemdziesiąt siedem. Co ważne, jako jedyny tani model poprawnie odróżnia atak na rząd od ataku na PiS jako partię — prawie osiemdziesiąt procent ścisłej trafności wobec dwudziestu kilku procent u pozostałych modeli.
 
----
-
-## Slajd 7 — Jak to się zmieniało w latach 2015–2022 `(0:45)`
-*Wskaż szczyt w 2021 r. i skrzyżowanie linii w 2022 r.*
-
-No i pewnie pytacie: dobra, ale czemu tak wyszło? Czemu u nas o zagranicy kłócą się bardziej niż o pieniądzach? Ten wykres w sumie załatwia sprawę.
-
-Popatrzcie na lata 2016–2021 — ta niebieska linia, polityka zagraniczna, cały czas wisi nad czerwoną gospodarką. No bo w Polsce w tych latach polityka zagraniczna to w ogóle nie była spokojna dyplomacja, tylko non stop awantura z Brukselą: praworządność, TSUE, KPO, suwerenność. W 2021 roku, jak do tego doszedł jeszcze kryzys na granicy z Białorusią, to zagranica wystrzeliła ponad sześćdziesiąt jeden procent, a migracje — ta przerywana linia — też poleciały w górę.
-
-I spójrzcie na sam prawy brzeg, rok 2022. Wybucha wojna w Ukrainie i nagle przy polityce zagranicznej wszyscy trochę spuszczają z tonu — spadek o ponad dziesięć punktów. A w tym samym czasie wchodzi inflacja i Polski Ład, więc czerwona gospodarka leci na pięćdziesiąt sześć procent i dopiero wtedy te dwie linie się zamieniają miejscami.
+Koszt jest przy tym symboliczny: czterdzieści sześć centów za dziesięć tysięcy akapitów, czyli oznaczenie całych stu piętnastu tysięcy fragmentów kosztowało niecałe pięć dolarów.
 
 ---
 
-## Slajd 8 — Mapa cieplna: Partia × Temat `(0:45)`
-*Pokaż ciemną czerwień na górze (Konfederacja) i żółty pas na dole (PiS).*
+## Slajd 5 — RQ1 — Stronniczość błędów między partiami `(0:50)`
+*Wskaż zielony pas po środku, potem niebieskie punkty (PiS) po prawej i pomarańczowe (Opozycja) po lewej.*
 
-Dobra, to teraz zobaczmy, jak to wygląda z podziałem na partie. Tutaj ułożyliśmy je od najbardziej bojowej na samej górze do najspokojniejszej na dole.
+Samo F1 nie pokazuje jednak pełnego obrazu. Sprawdziliśmy też, czy błędy poszczególnych metod rozkładają się po równo między koalicją rządzącą a opozycją — i tu widać dwa bardzo wyraźne skrzywienia.
 
-Od razu widać dwie rzeczy. Na dole jest PiS — cały żółty, od osiemnastu do trzydziestu czterech procent. Czyli rząd atakuje dwa, trzy razy rzadziej niż opozycja. Co w sumie ma sens, bo jak rządzisz, to większość czasu na mównicy tłumaczysz własne ustawy i się chwalisz, a od krytykowania jest opozycja.
+Niebieskie punkty to PiS, pomarańczowe to opozycja, a zielony pas na środku oznacza brak systematycznego obciążenia.
 
-Na samej górze jest Konfederacja — cała na ciemnoczerwono, od prawie siedemdziesięciu do prawie osiemdziesięciu procent ataku w każdym jednym temacie. Widać też fajne różnice w konkretnych polach, na przykład w obronności mocno grzeją KO i PSL, a w migracjach PSL i Kukiz właściwie odpuszczają. Więc druga hipoteza — że partia i temat mocno ze sobą grają — zdecydowanie się potwierdza.
+W górnej części wykresu proste metody — TF-IDF, embeddingi i SetFit — wyraźnie zawyżają liczbę ataków po stronie PiS, od prawie siedmiu do ponad dwudziestu jeden punktów procentowych. Dzieje się tak dlatego, że mylą stanowczą, emocjonalną obronę własnych ustaw z atakiem na przeciwnika.
 
----
+Na dole mamy odwrotny efekt: GPT-4o-mini i Gemini Flash-Lite są zbyt zachowawcze. Często pomijają ironiczną krytykę i pytania retoryczne posłów opozycji, przez co zaniżają jej ataki o około czternaście punktów procentowych.
 
-## Slajd 9 — Różnica Gospodarka vs Zagranica dla każdej partii `(0:35)`
-*Wskaż długie paski PSL i PiS w lewo oraz czerwony pasek Lewicy w prawo.*
-
-A tutaj macie to rozbite jeszcze prościej — każdy pasek to różnica między gospodarką a polityką zagraniczną dla jednej partii. Jak pasek idzie w lewo, to partia bardziej ciśnie na zagranicy.
-
-No i widać od razu, kto najbardziej napędza ten wynik: PSL i rządzący PiS. PiS w gospodarce prawie nikogo nie atakuje — dwadzieścia trzy procent — ale jak tylko temat schodzi na politykę zagraniczną, to skaczą o jedenaście punktów w górę.
-
-Jedyna duża partia, która zachowuje się tak, jak na początku obstawialiśmy, to Lewica na samym dole — oni faktycznie mocniej cisną w gospodarce niż w zagranicy, sześćdziesiąt trzy do pięćdziesięciu dziewięciu procent.
+Tylko DeepSeek trafia obiema kropkami w zieloną strefę neutralną, bez statystycznie istotnej różnicy błędów między partiami. Dlatego wybraliśmy go do oznaczenia całego zbioru.
 
 ---
 
-## Slajd 10 — Wszystkie 7 strategii — co robią zamiast atakować? `(0:40)`
-*Pokaż pierwszą kolumnę (maleje w dół) i drugą (rośnie w dół).*
+## Slajd 6 — RQ2 / H1 — Główna hipoteza upada `(0:45)`
+*Zatrzymaj się chwilę przy liczbach 44,1% vs 48,6%, potem wskaż 4 testy poniżej.*
 
-Sprawdziliśmy też przy okazji taką poboczną rzecz: dobra, a jak w jakimś temacie mniej się wyzywają, to co robią zamiast tego?
+Mając sprawdzone narzędzie, przetestowaliśmy naszą główną hipotezę H1 — że partie częściej atakują w gospodarce niż w polityce zagranicznej.
 
-Ułożyliśmy tematy od góry do dołu, więc w pierwszej kolumnie ataki lecą w dół — od prawie pięćdziesięciu procent w zagranicznej do dwudziestu pięciu w bezdomności. I teraz spójrzcie na drugą kolumnę obok, czyli legitymizację działań — idzie dokładnie na odwrót! Im mniej ataku, tym więcej tłumaczenia, że nasze propozycje są dobre i potrzebne. W migracjach i bezdomności to już ponad czterdzieści dwa procent.
+Wynik okazał się dokładnie odwrotny. W gospodarce atak pojawia się w czterdziestu czterech przecinek jeden procenta akapitów, natomiast w polityce zagranicznej w czterdziestu ośmiu przecinek sześć — czyli o cztery i pół punktu procentowego częściej.
 
-Fajnie też widać różnicę między gospodarką a zagranicą: w gospodarce częściej rzucają danymi i autorytetami — trzecia kolumna, prawie dwadzieścia dziewięć procent. A w zagranicznej lecą rekordowe emocje i dzielenie na „my kontra oni”.
-
----
-
-## Slajd 11 — Bezdomność jako osobny przypadek (N = 445) `(0:40)`
-*Wskaż wielkie 74% po prawej i czerwony słupek po lewej.*
-
-I dwa słowa o tej bezdomności, bo wyszły tu dwie mega ciekawe rzeczy.
-
-Pierwsza — ta wielka liczba siedemdziesiąt cztery procent po prawej. Tyle wypowiedzi o bezdomności w ogóle nie wpada do kategorii „Mieszkalnictwo” w standardowym podziale tematów. One siedzą w pomocy społecznej albo w prawie. Więc jakbyśmy nie wyciągnęli ich osobno po słowach kluczowych, to trzy czwarte tematu by nam po prostu zniknęło.
-
-A druga rzecz — zobaczcie po lewej, bezdomność to jest zdecydowanie najbardziej ludzki i najmniej kłótliwy temat w Sejmie. Atak jest tu dwa razy rzadszy niż w polityce zagranicznej — niecałe dwadzieścia pięć procent. Zamiast na siebie naskakiwać, posłowie częściej sięgają po autorytety, empatię i tłumaczą rozwiązania. Chociaż wiadomo — tu w czarnym okienku macie przykład, że nawet przy bezdomności czasem ktoś komuś potrafi wbić szpilę.
+Żeby wykluczyć przypadek albo artefakt klasyfikacji tematów, sprawdziliśmy ten wynik na cztery sposoby, które widać w dolnej ramce. Po włączeniu obronności do polityki zagranicznej różnica nadal wynosi minus dwa przecinek dziewięć punktu. Kiedy zostawimy tylko akapity z tematem potwierdzonym indywidualnie na poziomie paragrafu, różnica rośnie do minus sześciu przecinek sześć punktu. Na poziomie całych wypowiedzi efekt dalej się utrzymuje, podobnie w regresji logistycznej z kontrolą partii, roku i izby. Hipoteza H1 została więc jednoznacznie odrzucona.
 
 ---
 
-## Slajd 12 — RQ3: Sieci „kto kogo atakuje” `(0:50)`
-*Pokaż lewy wykres (wszyscy w rząd), potem niebieski klocek UE/Zagranica po prawej.*
+## Slajd 7 — Dynamika w czasie (2015–2022) `(0:45)`
+*Wskaż okres 2016–2021, szczyt w 2021 oraz przecięcie linii w 2022.*
 
-No i teraz chyba najfajniejszy wykres w całej prezentacji — kto dokładnie w kogo strzela. Po lewej gospodarka, po prawej polityka zagraniczna. Każda strzałka pokazuje, jaki procent ataków danej partii idzie w dany cel. Jak ktoś wymieniał konkretnego posła z nazwiska, to automatycznie mapowaliśmy go na jego partię.
+Dlaczego tak wyszło? Bardzo dobrze wyjaśnia to rozkład rok po roku.
 
-Na lewo, w gospodarce, sprawa jest banalna. Wszystkie partie opozycyjne — KO, PSL, Kukiz, Lewica, Konfederacja — biją właściwie w jeden punkt: w rząd i PiS. Od siedemdziesięciu pięciu do nawet dziewięćdziesięciu pięciu procent ich ataków. A PiS oddaje w opozycję ogólnie, w poprzednie rządy i trochę bezpośrednio w KO.
+Między 2016 a 2021 rokiem turkusowa linia polityki zagranicznej niemal cały czas utrzymuje się nad gospodarką. W tamtym okresie debaty zagraniczne w Sejmie rzadko dotyczyły neutralnej dyplomacji — dominowały ostre spory z instytucjami unijnymi o praworządność, TSUE i środki z KPO. Szczyt przypada na rok 2021, kiedy doszedł jeszcze kryzys na granicy z Białorusią: polityka zagraniczna przekroczyła wtedy sześćdziesiąt jeden procent, a migracje pięćdziesiąt trzy.
 
-A teraz popatrzcie na prawo, polityka zagraniczna. Nagle w środku pojawia się duży niebieski kafelek — Unia Europejska i zagranica. I u PiS-u ponad jedna trzecia wszystkich ataków idzie właśnie tam — trzydzieści sześć procent. U Konfederacji dwadzieścia cztery procent, nawet u Lewicy łapie się jedenaście. Ale KO, PSL czy Kukiz dalej strzelają prawie wyłącznie w rząd. Czyli gadają o tym samym temacie, ale celują w zupełnie różne rzeczy.
-
----
-
-## Slajd 13 — Cele ataków we wszystkich tematach i Top 6 `(0:40)`
-*Wskaż jasnoniebieski pasek UE w Migracjach i PZ, potem ranking Top 6 po prawej.*
-
-Tu po lewej macie to samo zebrane dla wszystkich sześciu tematów. Ten jasnoniebieski pasek Unii i zagranicy w gospodarce prawie nie istnieje — nieco ponad jeden procent. A w polityce zagranicznej i w migracjach puchnie kilkunastokrotnie, do siedemnastu–osiemnastu procent. Czyli trzecia hipoteza — że temat zmienia cel ataku — zdecydowanie się potwierdza.
-
-A po prawej wrzuciliśmy taką ciekawostkę: kto najczęściej dostawał z imienia i nazwiska w całym tym okresie. Na pierwszym miejscu premier Morawiecki, prawie tysiąc dwieście razy. Zaraz za nim PiS jako partia, potem PO, no i na czwartym miejscu Antoni Macierewicz, który w debatach o obronności zbierał potężny ogień od opozycji.
+Ciekawy zwrot widać w ostatnim roku, 2022. Po wybuchu wojny w Ukrainie ataki w polityce zagranicznej wyraźnie spadają — z prawie sześćdziesięciu dwóch do pięćdziesięciu jeden procent. Jednocześnie wysoka inflacja i debaty o Polskim Ładzie wywindowały gospodarkę na pięćdziesiąt sześć procent, i dopiero wtedy obie linie się przecięły.
 
 ---
 
-## Slajd 14 — Fightin' Words — słownik ataku każdej partii `(0:40)`
-*Przeleć wzrokiem po 6 małych wykresach i rzuć po 2–3 słowa na partię.*
+## Slajd 8 — RQ2 / H2 — Mapa cieplna: Partia × Temat `(0:45)`
+*Pokaż gradient od Konfederacji na górze do PiS na dole.*
 
-Chcieliśmy też zobaczyć nie tylko kto w kogo celuje, ale jakim językiem. Użyliśmy takiego algorytmu Fightin' Words — on po prostu bierze same ataki i wyciąga słowa, których dana partia używa dużo częściej niż wszystkie inne.
+Przejdźmy do hipotezy H2 — jak ten wzorzec różni się między partiami. Na mapie cieplnej kluby są ułożone od najbardziej konfrontacyjnego na górze do najmniej konfrontacyjnego na dole.
 
-I serio, gdyby tu zasłonić nazwy partii, to chyba każdy i tak by zgadł, kto jest kim: u PiS-u „Platformy”, „obywatelskiej”, „PSL”, „europejskiej” i „rządów” — czyli granie na poprzednikach i Unii. U KO — „PiS”, „finansów”, „pieniędzy”, „SKOK”, „podatek”. U Lewicy — „covid”, „zdrowia”, „pandemii”, „Polek”, „pracownicy”. U PSL-u — „rolników” i oczywiście „Macierewicz”. U Konfederacji — „podatki”, „imigrantów”, „socjalizm”. A u Kukiza — „VAT”, „podatków”, „urzędy”, „spółdzielni”.
+Najbardziej rzuca się w oczy podział na rząd i opozycję. PiS atakuje dwa do trzech razy rzadziej niż kluby opozycyjne — między osiemnastoma a trzydziestoma czterema procentami. To naturalna asymetria roli: obóz rządzący spędza sporo czasu na prezentowaniu i obronie własnych projektów, podczas gdy opozycja koncentruje się na ich krytyce.
 
-To też fajnie potwierdza, że model nie wyłapał jakiegoś losowego szumu, tylko autentyczny język każdej z tych partii.
-
----
-
-## Slajd 15 — H5: Czy wybór metody zmienia wynik? `(0:45)`
-*Pokaż, że wszystkie 6 kropek jest na lewo od zera, a potem pomarańczowy pasek M2.*
-
-I na sam koniec wróciliśmy jeszcze do tej metodologii z początku: okej, obaliliśmy pierwszą hipotezę, ale czy to nie jest przypadkiem tak, że wyszło nam tak tylko dlatego, że użyliśmy DeepSeeka?
-
-Żeby to sprawdzić, przepuściliśmy dokładnie te same trzydzieści tysięcy akapitów przez sześć różnych metod — w tym przez drugi, zupełnie inny model językowy, Qwena, który zgodził się z DeepSeekiem w prawie dziewięćdziesięciu procentach.
-
-I spójrzcie na wykres — wszystkie sześć kropek jest na lewo od tej przerywanej kreski zera. Nawet ten najstarszy, najprostszy TF-IDF mówi dokładnie to samo: w zagranicznej jest więcej ataków niż w gospodarce. Czyli sam kierunek wniosku jest pewny niezależnie od narzędzia.
-
-Ale jest haczyk — zobaczcie na ten pomarańczowy pasek M2, podobieństwo semantyczne. On rozciąga różnicę prawie trzy razy za mocno, do minus jedenastu punktów zamiast czterech i pół. Więc wniosek jest prosty: jak chcesz tylko z grubsza wyczuć kierunek, stare metody czasem wystarczą, ale jak chcesz mieć realne liczby i nie skrzywdzić żadnej partii biasem, to dzisiaj tani LLM wygrywa bez konkurencji.
+Na górze tabeli wyraźnie odstaje Konfederacja, która w każdym temacie utrzymuje się między sześćdziesięcioma siedmioma a siedemdziesięcioma dziewięcioma procentami. Widać też wyraźne różnice tematyczne u konkretnych klubów — na przykład wysoki poziom ataków KO i PSL w obronności, przy bardzo spokojnym tonie PSL i Kukiz'15 w migracjach. Test interakcji potwierdza hipotezę H2 z bardzo wysoką istotnością.
 
 ---
 
-## Slajd 16 — Podsumowanie i zakończenie `(0:40)`
-*Wskaż kolejno 4 kafelki i link do GitHuba w prawym dolnym rogu.*
+## Slajd 9 — RQ2 / H2 — Różnica Gospodarka vs Polityka zagraniczna per partia `(0:35)`
+*Wskaż paski KP-PSL i PiS w lewo oraz pasek Lewicy w prawo.*
 
-No i tyle, na koniec takie krótkie spięcie wszystkiego w całość: pierwsza hipoteza upadła — w latach 2015–2022 to w polityce zagranicznej, a nie w gospodarce, było więcej ataków, dopiero wojna i inflacja w 2022 to odwróciły.
+Jeśli dla każdej partii z osobna policzymy różnicę między gospodarką a polityką zagraniczną, widać dokładnie, kto odpowiada za odwrócenie H1.
 
-Druga się potwierdziła — opozycja atakuje dwa, trzy razy częściej niż rząd, partie mocno się między sobą różnią, a bezdomność okazała się najspokojniejszym tematem. Trzecia też przeszła — w gospodarce wszyscy kłócą się o rząd w kraju, a w zagranicznej i migracjach wielkim celem staje się Unia Europejska. No i metodologicznie — wszystkie metody dają ten sam kierunek, ale tylko tani LLM nie rozjeżdża skali i nie faworyzuje żadnej ze stron.
+Największą różnicę widać u KP-PSL — prawie trzynaście punktów procentowych na rzecz polityki zagranicznej — oraz u rządzącego PiS, prawie jedenaście punktów. W gospodarce PiS atakuje stosunkowo rzadko, w dwudziestu trzech procentach akapitów, ale w sprawach zagranicznych skacze do ponad trzydziestu czterech procent.
 
-Cały kod, wszystkie dane, nasz zestaw testowy i prezentację wrzuciliśmy na publicznego GitHuba, link macie na dole po prawej. Dzięki wielkie za uwagę — jak macie jakieś pytania, to dawajcie!
+Odwrotny profil ma Lewica: to jedyna większa partia w Polsce, która zgodnie z pierwotną intuicją częściej atakuje w gospodarce niż w polityce zagranicznej — sześćdziesiąt trzy do pięćdziesięciu dziewięciu procent.
 
 ---
 
-# Ściąga na pytania z sali (Q&A)
+## Slajd 10 — Wszystkie 7 strategii komunikacyjnych `(0:40)`
+*Pokaż pierwszą kolumnę (Atak maleje w dół) i drugą (Legitymizacja rośnie w dół).*
 
-### 1. Czemu próba złota jest zrobiona modelami, a nie ręcznie? Czy to nie jest ocenianie LLM-a przez LLM-a?
-Specjalnie rozdzieliliśmy firmy i półki cenowe: zestaw testowy 600 przykładów zrobiły trzy topowe modele (Claude Sonnet, GPT-4.1, Gemini — prawie 85% zgody 3 na 3) plus Opus na sporach. A potem ocenialiśmy na tym tanie modele zupełnie innych rodzin (DeepSeek, Qwen, TF-IDF, BGE-M3). Plus w repo wrzuciliśmy gotową stronkę do przeklikania tych 600 przykładów ręcznie i jeden skrypt, który wszystko przelicza na ludzkich etykietach.
+Sprawdziliśmy też pytanie pomocnicze: jakich strategii używają politycy w tematach, w których rzadziej atakują?
 
-### 2. Czemu H1 wyszła odwrotnie niż zakładaliście? Nie pomylił się klasyfikator tematów?
-Sprawdziliśmy to na cztery sposoby: dodaliśmy obronność, odfiltrowaliśmy akapity potwierdzone tematycznie jeden po drugim, zwinęliśmy to do całych przemówień i puściliśmy wszystkie sześć metod (nawet TF-IDF). Za każdym razem wychodzi to samo. A w historii Polski 2016–2021 to ma pełny sens — polityka zagraniczna to była wtedy non stop wojna z UE o praworządność i KPO, a gospodarka to w dużej mierze nudne, techniczne debaty o poprawkach budżetowych.
+W tej macierzy tematy są posortowane malejąco według odsetka ataków w pierwszej kolumnie. Kiedy spojrzymy na drugą kolumnę obok — legitymizację działań — widać wyraźną zamianę: im mniej ataku, tym więcej uzasadniania własnych rozwiązań jako potrzebnych i słusznych. W migracjach i bezdomności sięga to ponad czterdziestu dwóch procent.
 
-### 3. Czemu PiS ma 2–3× mniej ataków — może model jest uprzedzony do opozycji?
-Właśnie po to robiliśmy wykres na slajdzie 5! Na zestawie testowym DeepSeek ma praktycznie zerowe skrzywienie dla obu stron (+1,9 p.p. PiS, +1,1 p.p. opozycja, chi-kwadrat p = 0,56). To jest normalny efekt partii rządzącej: ministrowie i posłowie władzy większość czasu na mównicy tłumaczą i bronią swoich ustaw, a opozycja wchodzi głównie po to, żeby je krytykować.
+Widać też różnicę stylu między dwoma głównymi tematami: gospodarka częściej opiera się na odwołaniach do autorytetów i twardych danych, prawie dwadzieścia dziewięć procent, natomiast polityka zagraniczna wyraźnie prowadzi w emocjach oraz polaryzującym podziale my kontra oni.
 
-### 4. Czemu nie zrobiliście RQ4 (programów wyborczych)?
-Świadomie to obcięliśmy, żeby zamiast robić połowiczne próbki, przejechać 100% wszystkich akapitów z Sejmu i Senatu (prawie 115 tys.), przetestować 8 wariantów metod i puścić drugi niezależny LLM jako kontrolę. Kod jest modułowy, więc dorzucenie programów z Manifesto Project to gotowy następny etap.
+---
 
-### 5. Jak sobie poradziliście z długimi przemówieniami i marszałkami?
-Marszałków wywaliliśmy już przy parsowaniu XML-a (ponad 105 tys. porządkowych wtrąceń). Długie wystąpienia pocięliśmy na pojedyncze akapity (min. 15 słów), a przy okazji model sam weryfikował temat każdego akapitu osobno.
+## Slajd 11 — Studium przypadku — Bezdomność (N = 445) `(0:40)`
+*Wskaż 74% po prawej i czerwony słupek na wykresie po lewej.*
 
-### 6. Czemu rzadkie strategie (unikanie, odwracanie) mają słabszą zgodność?
-Bo występują w ledwie 1,5–5% pojedynczych akapitów — zwłaszcza unikanie odpowiedzi trudno wyłapać bez tekstu wcześniejszego pytania z sali. Dlatego wszystkie główne hipotezy oparliśmy na bardzo stabilnym ataku na przeciwnika (Fleiss kappa 0,80 w próbie złotej, F1 = 0,92 dla DeepSeeka).
+Krótko o naszym studium przypadku, czyli bezdomności — wyodrębniliśmy wszystkie czterysta czterdzieści pięć akapitów na ten temat w całym zbiorze.
 
-### 7. Jak odpaliliście SetFit (M3) bez lokalnej karty graficznej?
-Wzięliśmy gotowe wielojęzyczne embeddingi BGE-M3 przez API OpenRoutera i na nich zbudowaliśmy kontrastywny klasyfikator few-shot (po 32 przykłady na klasę z odległościami od centroidów), a do porównania dodatkowo pełny linear probe (M3+).
+Pierwsza ważna obserwacja jest techniczna: aż siedemdziesiąt cztery procent wypowiedzi o bezdomności w ogóle nie trafia do kategorii Mieszkalnictwo w klasyfikatorze tematycznym, bo pojawia się w debatach o pomocy społecznej albo prawie. Gdyby nie wyszukiwanie po słowach kluczowych, stracilibyśmy trzy czwarte materiału.
 
-### 8. Ile realnie kosztował cały ten projekt?
-Absolutnie wszystko razem — 4 flagowe modele na próbie złotej, benchmark 4 tanich modeli, embeddingi, drugi kontrolny LLM na 30 tys. akapitów i pełny spis 115 tys. segmentów w DeepSeeku — zmieściło się w 9 dolarach z groszami (~35 zł). Samo powtórzenie pełnego spisu zwycięskim modelem to niecałe 5 dolarów.
+Merytorycznie bezdomność okazuje się najmniej konfrontacyjnym tematem ze wszystkich badanych: atak występuje tu w niecałych dwudziestu pięciu procentach akapitów, czyli prawie dwa razy rzadziej niż w polityce zagranicznej. Dominują legitymizacja, autorytet i emocje nastawione na empatię — choć oczywiście, jak pokazuje cytat po prawej, zdarzają się i ostre zarzuty wobec rządu.
+
+---
+
+## Slajd 12 — RQ3 — Sieci „kto kogo atakuje” `(0:50)`
+*Porównaj lewy graf (Gospodarka) z prawym (pojawia się węzeł UE / Zagranica).*
+
+Przechodzimy do trzeciego pytania — kto kogo atakuje. Po lewej mamy gospodarkę, po prawej politykę zagraniczną. Każda strzałka pokazuje procent ataków danej partii skierowanych w konkretny cel, a nazwiska polityków mapowaliśmy automatycznie na partie na podstawie metadanych ParlaMint.
+
+W gospodarce układ jest bardzo jednorodny: wszystkie kluby opozycji kierują od siedemdziesięciu pięciu do dziewięćdziesięciu pięciu procent swoich ataków w rząd i PiS. Z kolei PiS odpowiada głównie atakami na opozycję jako całość, na poprzednie rządy oraz bezpośrednio na KO.
+
+W polityce zagranicznej obraz wyraźnie się zmienia — pośrodku pojawia się duży nowy cel: Unia Europejska i instytucje zagraniczne. Dla PiS to aż trzydzieści sześć procent wszystkich ataków w tym temacie, dla Konfederacji dwadzieścia cztery procent, a nawet u Lewicy jedenaście. Opozycja nadal kieruje większość krytyki w stronę rządu, więc w tym samym temacie obie strony spierają się wobec zupełnie innych adresatów.
+
+---
+
+## Slajd 13 — RQ3 / H3 — Cele ataków we wszystkich tematach i Top 6 `(0:40)`
+*Wskaż jasnoniebieski pas UE w Migracjach i PZ, potem tabelę Top 6 po prawej.*
+
+Po lewej widać ten sam rozkład celów dla wszystkich sześciu tematów razem. Udział celu Unia Europejska i zagranica w gospodarce to zaledwie jeden przecinek trzy procenta, podczas gdy w polityce zagranicznej i migracjach rośnie do siedemnastu–osiemnastu procent. Hipoteza H3, że cel ataku zależy od tematu, jest więc silnie potwierdzona.
+
+Po prawej zestawiliśmy sześć najczęściej imiennie wskazywanych celów w całym zbiorze: na pierwszym miejscu premier Mateusz Morawiecki z prawie tysiącem dwustu wzmiankami, dalej PiS jako partia, PO, a na czwartym miejscu Antoni Macierewicz, na którym mocno skupiała się krytyka w debatach o obronności.
+
+---
+
+## Slajd 14 — Fightin' Words — Słownictwo ataków `(0:40)`
+*Wskaż po 2–3 charakterystyczne słowa w panelach poszczególnych partii.*
+
+Żeby sprawdzić nie tylko kierunek, ale i język samych ataków, policzyliśmy wskaźnik Fightin' Words wyłącznie na akapitach z atakiem — pokazuje on słowa najbardziej charakterystyczne dla danej partii na tle reszty parlamentu.
+
+Ten profil bardzo dobrze oddaje realne osie sporu każdej formacji: u PiS dominują odniesienia do Platformy, PSL, poprzednich rządów i Unii Europejskiej; u KO — PiS, finanse, pieniądze, SKOK i podatki; u Lewicy — covid, zdrowie, pandemia, prawa Polek i pracownicy; u PSL — rolnicy oraz Macierewicz; u Konfederacji — podatki, imigranci i socjalizm; a u Kukiz'15 — VAT, podatki, urzędy i spółdzielnie.
+
+To też dobry test jakości naszej klasyfikacji — wyraźnie widać, że model uchwycił realny podział tematyczny i retoryczny, a nie przypadkowy szum.
+
+---
+
+## Slajd 15 — H5 — Stabilność wniosku między metodami `(0:45)`
+*Wskaż, że wszystkie 6 punktów leży na lewo od zera, i zaznacz odstający pomarańczowy wynik M2.*
+
+Na koniec wróciliśmy do metodologii i hipotezy H5: czy obalenie H1 nie zależy przypadkiem od tego, jaki model wybraliśmy?
+
+Oceniliśmy dokładnie tę samą próbę blisko trzydziestu tysięcy akapitów wszystkimi sześcioma metodami, w tym drugim niezależnym modelem językowym — Qwenem, który zgodził się z DeepSeekiem w prawie dziewięćdziesięciu procentach przypadków.
+
+Jak widać na wykresie, wszystkie sześć metod ląduje po lewej stronie linii zera — nawet najprostszy TF-IDF daje ten sam kierunek przy pełnej istotności statystycznej. Kierunek wniosku jest więc bardzo stabilny.
+
+Widać jednak wyraźną różnicę w skali: podobieństwo semantyczne M2 przeszacowuje efekt ponad dwuipółkrotnie, dając minus jedenaście punktów zamiast czterech i pół. Praktyczny wniosek jest taki, że do samego kierunku czasem wystarczą proste metody, ale do rzetelnego pomiaru skali i porównań między partiami współczesny tani LLM daje nieporównywalnie wyższą jakość.
+
+---
+
+## Slajd 16 — Podsumowanie i wnioski końcowe `(0:40)`
+*Przejdź krótko przez 4 karty i wskaż link do repozytorium GitHub.*
+
+Podsumowując cztery główne wnioski z badania. Po pierwsze, H1 upadła w ciekawy sposób: w latach 2015–2022 polska polityka zagraniczna była bardziej konfrontacyjna niż gospodarka, aż do zwrotu w 2022 roku po wybuchu wojny i wzroście inflacji.
+
+Po drugie, H2 się potwierdziła: opozycja atakuje dwa do trzech razy częściej niż rząd, partie mają wyraźnie różne profile tematyczne, a bezdomność okazała się najspokojniejszym tematem w całym zbiorze.
+
+Po trzecie, H3 również się potwierdziła: w gospodarce spór toczy się niemal wyłącznie wokół rządu, natomiast w polityce zagranicznej i migracjach dużym celem staje się Unia Europejska. I po czwarte, w H5 kierunek wniosku okazał się w pełni stabilny między metodami, choć tylko budżetowy LLM zachował poprawną skalę i brak stronniczości partyjnej.
+
+Cały kod, oznaczone dane dla prawie stu piętnastu tysięcy akapitów, próba złota oraz wytyczne są udostępnione na publicznym GitHubie — adres macie w prawym dolnym rogu. Dziękujemy za uwagę i chętnie odpowiemy na pytania.
+
+---
+
+# Q&A — Odpowiedzi na możliwe pytania z sali
+
+### 1. Dlaczego próba złota została zbudowana modelami, a nie ręcznie? Czy to nie jest ocenianie LLM-a przez LLM-a?
+Świadomie rozdzieliliśmy zarówno dostawców, jak i klasę modeli. Próbę złotą (600 przykładów) stworzył niezależny komitet trzech dużych modeli flagowych — Claude Sonnet 5.5, GPT-4.1 i Gemini 3.8 Flash (84,8% pełnej zgody 3/3, Fleiss kappa 0,80) — ze sporami rozstrzyganymi przez Claude Opus 5.5. Z kolei w RQ1 ocenialiśmy budżetowe modele innych rodzin (DeepSeek, Qwen) oraz metody klasyczne i embeddingi. Dodatkowo w repozytorium dołączyliśmy gotowe narzędzie webowe (annotator.html) i jeden skrypt, który po dodaniu ręcznej anotacji automatycznie przelicza cały benchmark.
+
+### 2. Dlaczego H1 wyszła odwrotnie niż zakładaliście? Czy to nie błąd przypisania tematów CAP?
+Sprawdziliśmy to czterema niezależnymi testami odporności: (1) efekt utrzymał się po dodaniu obronności (−2,9 p.p.), (2) wzrósł do −6,6 p.p. po odfiltrowaniu akapitów z tematem potwierdzonym na poziomie pojedynczego paragrafu, (3) utrzymał się po agregacji do całych wystąpień (−2,0 p.p.) i (4) wystąpił we wszystkich 6 metodach, włącznie z TF-IDF. Merytorycznie ma to proste wyjaśnienie: w latach 2016–2021 polityka zagraniczna w Sejmie była mocno upartyjniona sporem z UE, podczas gdy gospodarka obejmuje dużą liczbę technicznych debat budżetowych.
+
+### 3. Czy mniejsza liczba ataków PiS (2–3× mniej niż opozycja) nie wynika z biasu modelu?
+Właśnie po to zrobiliśmy audyt biasu na slajdzie 5. Na próbie złotej DeepSeek V4.1 Flash ma minimalne, symetryczne odchylenie dla obu stron (+1,9 p.p. PiS, +1,1 p.p. opozycja), a test chi-kwadrat jednorodności błędów między partiami jest nieistotny (p = 0,56). Sama różnica to dobrze opisany w politologii efekt partii rządzącej: rząd poświęca dużą część czasu na prezentację i obronę ustaw, a opozycja przede wszystkim je rozlicza.
+
+### 4. Dlaczego pominęliście RQ4 (programy wyborcze)?
+Świadomie zawęziliśmy zakres do samego dyskursu parlamentarnego, dzięki czemu zamiast niewielkiej próbki objęliśmy 100% wszystkich merytorycznych akapitów z lat 2015–2022 (114 960 segmentów), porównaliśmy 8 metod i zrobiliśmy kontrolę krzyżową drugim LLM-em. Pipeline jest modułowy — dołączenie programów z Manifesto Project to gotowy kolejny krok.
+
+### 5. Jak poradziliście sobie z marszałkami i długimi wystąpieniami łączącymi kilka tematów?
+Wypowiedzi marszałków (ponad 105 tys. wystąpień oznaczonych jako #chair) usunęliśmy już przy parsowaniu plików XML. Przemówienia podzieliliśmy na pojedyncze akapity (min. 15 słów), a przy klasyfikacji model dodatkowo weryfikował temat każdego akapitu osobno.
+
+### 6. Dlaczego rzadkie strategie (unikanie odpowiedzi, odwracanie odpowiedzialności) mają niższą zgodność?
+Występują tylko w 1,5–5% pojedynczych akapitów, a szczególnie unikanie odpowiedzi trudno jednoznacznie ocenić bez pełnego kontekstu poprzedniego pytania. Dlatego główne hipotezy (H1–H3, H5) opieramy na bardzo stabilnej kategorii ataku na przeciwnika (Fleiss kappa 0,80 w próbie złotej, F1 = 0,92 dla DeepSeeka).
+
+### 7. Jak zaimplementowaliście SetFit (M3) bez lokalnego GPU?
+Embeddingi wygenerowaliśmy zewnętrznym wielojęzycznym modelem BGE-M3 przez API OpenRoutera. Na tych zamrożonych wektorach zbudowaliśmy kontrastywny klasyfikator few-shot (32 przykłady na klasę z cechami podobieństwa do centroidów + regresja logistyczna), a do porównania również pełny 5-fold linear probe (M3+).
+
+### 8. Ile kosztowało uruchomienie całego projektu?
+Całość — budowa próby złotej na 4 modelach flagowych, benchmark 4 modeli budżetowych, embeddingi BGE-M3 dla 30 tys. akapitów, kontrolny przebieg Qwen 3.7 oraz pełny spis 114 960 akapitów w DeepSeeku — kosztowała łącznie 9,12 dolara. Samo powtórzenie pełnego spisu zwycięskim modelem to niecałe 5 dolarów.
