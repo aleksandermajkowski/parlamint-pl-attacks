@@ -64,10 +64,10 @@
 
 ## 5. Fightin' Words (Top 10 słów ataku per partia, Monroe et al. 2008)
 
-- **PiS:** `platformy` (29.2), `obywatelskiej` (24.8), `psl` (23.3), `opozycji` (20.8), `europejskiej` (20.3), `rządów` (18.6), `państw` (18.0), `unii` (17.9), `latach` (13.8), `członkowskich` (13.5)
-- **KO:** `pis` (23.8), `finansów` (12.5), `pieniędzy` (10.2), `skok` (10.2), `mówi` (10.0), `wprowadzacie` (10.0), `podatek` (9.9), `premier` (9.8), `chcecie` (9.4), `publicznych` (9.2)
+- **PiS:** `platformy` (29.1), `obywatelskiej` (24.8), `psl` (23.3), `opozycji` (20.8), `europejskiej` (20.3), `rządów` (18.6), `państw` (18.0), `unii` (17.8), `latach` (13.8), `członkowskich` (13.5)
+- **KO:** `pis` (23.8), `finansów` (12.6), `pieniędzy` (10.3), `skok` (10.2), `wprowadzacie` (10.0), `podatek` (9.9), `premier` (9.8), `chcecie` (9.4), `publicznych` (9.2), `pieniądze` (9.1)
 - **KP-PSL:** `rolników` (10.6), `macierewicz` (9.6), `rolnikom` (8.9), `pis` (8.3), `demokratów` (7.8), `rolnictwa` (6.8), `bogu` (6.8), `rolnictwo` (6.6), `polskiej` (6.5), `przedsiębiorców` (6.4)
-- **Lewica:** `covid` (12.2), `zdrowia` (12.2), `pandemii` (12.0), `polek` (11.7), `pracownicy` (11.2), `pracowników` (11.1), `pielęgniarek` (10.4), `uprzejmie` (10.3), `ciąży` (10.1), `granicy` (10.0)
+- **Lewica:** `covid` (12.2), `zdrowia` (12.2), `pandemii` (12.0), `polek` (11.7), `pracownicy` (11.2), `pracowników` (11.1), `pielęgniarek` (10.3), `uprzejmie` (10.3), `ciąży` (10.1), `granicy` (10.0)
 - **Konfederacja:** `podatki` (10.5), `imigrantów` (9.8), `ludzie` (9.4), `socjalizm` (8.9), `podatków` (8.5), `pretekstem` (7.6), `suwerenności` (7.4), `lewicy` (7.4), `unia` (7.3), `zus` (7.0)
 - **Kukiz15:** `vat` (9.2), `podatków` (8.8), `wolną` (8.3), `urzędy` (7.8), `spółdzielni` (7.6), `podatku` (7.5), `książki` (7.5), `podatki` (7.1), `wydajemy` (7.0), `konopie` (6.9)
 

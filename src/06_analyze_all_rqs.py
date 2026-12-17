@@ -53,7 +53,7 @@ POLISH_STOPWORDS = set(
     polsce polski polska polskie polskich polskim polską polsku kraju kraj rząd rządu rządem rządy posłowie poseł posła senator
     chciałam chciałem chcemy mówię mówią mówiłem mówiłam drodzy prostu klub klubu klubie koła koło dzwonek oklaski głosy sali
     imieniu wnoszę zgłaszam szanowny szanowna koleżanki koledzy parlamentarny poselski poselskiego parlamentarnego
-    powiedział powiedziała zapytać robicie robią robimy czcigodny czcigodna tys projektem projektu zmiany zmian bydgoszczy
+    powiedział powiedziała zapytać robicie robią robimy czcigodny czcigodna tys projektem projektu zmiany zmian bydgoszczy mówi mówił mówiła
     """.split()
 )
 

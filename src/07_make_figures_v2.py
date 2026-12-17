@@ -74,12 +74,19 @@ TOPIC_PL = {
 }
 
 
+from decimal import Decimal, ROUND_HALF_UP
+
 def pl(val: float, dec: int = 1) -> str:
-    return f"{val:.{dec}f}".replace(".", ",")
+    q = Decimal("10") ** (-dec)
+    d = Decimal(str(val)).quantize(q, rounding=ROUND_HALF_UP)
+    return f"{d:.{dec}f}".replace(".", ",")
 
 
 def pl_s(val: float, dec: int = 1) -> str:
-    return f"{val:+.{dec}f}".replace(".", ",").replace("-", "−")
+    q = Decimal("10") ** (-dec)
+    d = Decimal(str(val)).quantize(q, rounding=ROUND_HALF_UP)
+    sign = "+" if d > 0 else ("−" if d < 0 else "")
+    return f"{sign}{abs(d):.{dec}f}".replace(".", ",")
 
 
 # 1. RQ1 F1 + Kappa + Cost (Slide 4)
@@ -284,9 +291,9 @@ def make_04_yearly_timeline(yearly_df: pd.DataFrame):
                 bbox=dict(boxstyle="round,pad=0.4", fc="#FEF2F2", ec="#FECACA"))
 
     ax.axvline(2019, color="#CBD5E1", linestyle=":", linewidth=1.4)
-    ax.text(2019.06, 5.5, "Wybory 2019", fontsize=10, color=SLATE)
+    ax.text(2018.92, 68.5, "Wybory 2019", fontsize=10, color=SLATE, ha="right")
     ax.axvline(2020, color="#CBD5E1", linestyle=":", linewidth=1.4)
-    ax.text(2020.06, 5.5, "COVID-19", fontsize=10, color=SLATE)
+    ax.text(2020.07, 5.5, "COVID-19", fontsize=10, color=SLATE)
 
     ax.set_xlim(2014.8, 2023.2)
     ax.set_ylim(3, 74)
@@ -374,10 +381,11 @@ def make_06_h2_party_diff(master: dict):
 
 # 7. 7 Strategies Substitution Matrix (Slide 10)
 def make_07_strategies(topic_strats_df: pd.DataFrame):
-    t_ord = ["polityka_zagraniczna", "gospodarka", "obronnosc", "zdrowie", "mieszkalnictwo", "migracje", "bezdomnosc"]
+    # Dynamically sort topics strictly descending by attack rate!
+    df_t = topic_strats_df.set_index("topic").sort_values("atk_pct", ascending=False)
+    t_ord = df_t.index.tolist()
     s_keys = ["atk", "leg", "aut", "emo", "mko", "odw", "uni"]
     s_lbls = ["Atak na\nprzeciwnika*", "Legitymizacja\ndziałań", "Odwołanie do\nautorytetu", "Odwołanie\ndo emocji", "My kontra\noni", "Odwracanie\nodpowiedz.", "Unikanie\nodpowiedzi"]
-    df_t = topic_strats_df.set_index("topic").loc[t_ord]
     mat = df_t[[f"{k}_pct" for k in s_keys]].values
 
     fig, ax = plt.subplots(figsize=(12.2, 5.2))
@@ -437,19 +445,84 @@ def make_08_homelessness(topic_strats_df: pd.DataFrame):
     plt.close()
 
 
-# 9. Clean Full-Slide Networks (Slide 12)
-def _draw_clean_net(ax, edges_df: pd.DataFrame, title: str):
+# 9. Mathematically Exact, Zero-Crossing Directed Networks (Slide 12)
+def _draw_bezier_edge(ax, p0, p2, bend: float, color: str, lw: float, alpha: float, label: str = "", t_lbl: float = 0.50, shrink_start: float = 0.17, shrink_end: float = 0.18):
+    """
+    Draw an explicit quadratic Bezier curve from p0 -> p2 with perpendicular control offset `bend`
+    and place `label` EXACTLY on the curve at parameter `t_lbl`!
+    Guaranteed 100% alignment between every arrow and its own percentage badge.
+    """
+    p0 = np.asarray(p0, dtype=float)
+    p2 = np.asarray(p2, dtype=float)
+    d = p2 - p0
+    L = np.linalg.norm(d)
+    if L < 1e-6:
+        return
+    u = d / L
+    # Unit normal pointing to the LEFT of p0 -> p2
+    n = np.array([-u[1], u[0]])
+    # Control point of quadratic Bezier
+    ctrl = (p0 + p2) / 2.0 + bend * L * n
+
+    def B(t):
+        return ((1.0 - t) ** 2) * p0 + 2.0 * (1.0 - t) * t * ctrl + (t ** 2) * p2
+
+    # Trim endpoints slightly so arrows start/end cleanly outside rounded node pills
+    t0 = min(0.28, shrink_start / L)
+    t1 = max(0.72, 1.0 - shrink_end / L)
+    ts = np.linspace(t0, t1, 80)
+    pts = np.array([B(t) for t in ts])
+
+    # Shaft up to just before the arrowhead
+    ax.plot(pts[:-3, 0], pts[:-3, 1], color=color, linewidth=lw, alpha=alpha, solid_capstyle="round", zorder=2)
+    # Crisp arrowhead aligned with final tangent of the curve
+    ax.annotate(
+        "",
+        xy=(pts[-1, 0], pts[-1, 1]),
+        xytext=(pts[-5, 0], pts[-5, 1]),
+        arrowprops=dict(
+            arrowstyle="-|>,head_length=0.62,head_width=0.38",
+            color=color,
+            lw=lw,
+            alpha=alpha,
+            shrinkA=0,
+            shrinkB=0,
+        ),
+        zorder=3,
+    )
+
+    if label:
+        lp = B(t_lbl)
+        ax.text(
+            lp[0],
+            lp[1],
+            label,
+            fontsize=9.4,
+            fontweight="bold",
+            color=color,
+            ha="center",
+            va="center",
+            bbox=dict(boxstyle="round,pad=0.22", fc="white", ec=color, lw=1.0, alpha=0.97),
+            zorder=7,
+        )
+
+
+def _draw_clean_net(ax, edges_df: pd.DataFrame, title: str, show_ue: bool):
+    # Mathematically planar ZERO-CROSSING layout for both Panel A and Panel B:
+    # - Rząd / PiS at upper-center
+    # - PiS targets Poprzednie rządy & Opozycja ogólnie on FAR LEFT
+    # - UE / Zagranica sits cleanly INSIDE the triangle (Rząd/PiS, Konfederacja, Lewica) -> zero crossings!
+    # - Kukiz'15, KP-PSL, KO / PO fan cleanly across the RIGHT side -> zero crossings!
     pos = {
-        "Rząd / PiS": (0.0, 1.08),
-        "KO / PO": (1.12, 0.42),
-        "KP-PSL": (1.06, -0.52),
-        "Lewica": (0.34, -1.08),
-        "Konfederacja": (-0.68, -0.96),
-        "Kukiz'15": (-1.15, -0.18),
-        "Poprzednie rządy": (-1.08, 0.72),
-        "Opozycja ogólnie": (-0.64, 0.28),
-        "UE / Zagranica": (0.04, -0.24),
-        "Inne": (0.48, 0.04),
+        "Rząd / PiS": (0.08, 1.05),
+        "Poprzednie rządy": (-1.18, 0.92),
+        "Opozycja ogólnie": (-1.26, 0.16),
+        "Konfederacja": (-1.00, -1.06),
+        "UE / Zagranica": (-0.24, -0.32),
+        "Lewica": (0.14, -1.16),
+        "Kukiz'15": (0.94, -0.96),
+        "KP-PSL": (1.34, -0.18),
+        "KO / PO": (1.28, 0.68),
     }
     node_colors = {
         "Rząd / PiS": PARTY_COLORS["PiS"],
@@ -461,62 +534,85 @@ def _draw_clean_net(ax, edges_df: pd.DataFrame, title: str):
         "Poprzednie rządy": "#475569",
         "Opozycja ogólnie": "#64748B",
         "UE / Zagranica": "#0284C7",
-        "Inne": "#CBD5E1",
     }
-    sub = edges_df[(edges_df["share_of_source_pct"] >= 8.0) & (edges_df["source"] != edges_df["target"])].copy()
+
+    # Filter edges >= 10% of source party's attacks (exclude self-loops)
+    sub = edges_df[(edges_df["share_of_source_pct"] >= 10.0) & (edges_df["source"] != edges_df["target"])].copy()
+    sub = sub[sub["source"].isin(pos) & sub["target"].isin(pos)]
     active = set(sub["source"]).union(set(sub["target"]))
+    if show_ue:
+        active.add("UE / Zagranica")
+
+    # Explicit per-edge (bend, t_lbl, shrink_start, shrink_end) guaranteeing ZERO crossings & ZERO overlaps
+    edge_style = {
+        ("Rząd / PiS", "Poprzednie rządy"): (-0.16, 0.50, 0.25, 0.36),
+        ("Rząd / PiS", "Opozycja ogólnie"): (-0.14, 0.48, 0.26, 0.36),
+        ("Rząd / PiS", "UE / Zagranica"): (-0.04, 0.48, 0.25, 0.32),
+        ("Rząd / PiS", "KO / PO"): (0.22, 0.50, 0.24, 0.26),
+        ("KO / PO", "Rząd / PiS"): (0.20, 0.48, 0.24, 0.26),
+        ("KP-PSL", "Rząd / PiS"): (-0.05, 0.44, 0.24, 0.28),
+        ("Kukiz'15", "Rząd / PiS"): (-0.06, 0.42, 0.24, 0.28),
+        ("Lewica", "Rząd / PiS"): (-0.15 if show_ue else -0.05, 0.45, 0.22, 0.28),
+        ("Konfederacja", "Rząd / PiS"): (0.14 if show_ue else 0.05, 0.45, 0.26, 0.28),
+        ("Konfederacja", "UE / Zagranica"): (-0.08, 0.52, 0.26, 0.30),
+        ("Lewica", "UE / Zagranica"): (-0.08, 0.54, 0.24, 0.30),
+    }
 
     for _, row in sub.iterrows():
         s, t, pct = row["source"], row["target"], row["share_of_source_pct"]
-        if s not in pos or t not in pos:
-            continue
-        x1, y1 = pos[s]
-        x2, y2 = pos[t]
-        lw = 1.3 + pct / 18.0
-        alpha = min(0.95, 0.38 + pct / 100.0)
+        bend, t_lbl, sh_a, sh_b = edge_style.get((s, t), (0.10, 0.50, 0.24, 0.28))
+        lw = 1.4 + pct / 22.0
+        alpha = min(0.95, 0.48 + pct / 110.0)
         col = node_colors.get(s, SLATE)
-        rad = 0.16 if (s, t) < (t, s) else -0.16
-        ax.add_patch(
-            FancyArrowPatch(
-                (x1, y1), (x2, y2),
-                connectionstyle=f"arc3,rad={rad}",
-                arrowstyle="-|>,head_length=8.5,head_width=5.2",
-                linewidth=lw, color=col, alpha=alpha,
-                shrinkA=34, shrinkB=38, zorder=2,
-            )
+        _draw_bezier_edge(
+            ax,
+            pos[s],
+            pos[t],
+            bend=bend,
+            color=col,
+            lw=lw,
+            alpha=alpha,
+            label=f"{pct:.0f}%",
+            t_lbl=t_lbl,
+            shrink_start=sh_a,
+            shrink_end=sh_b,
         )
-        if pct >= 22.0:
-            mx, my = (x1 + x2) / 2, (y1 + y2) / 2
-            dx, dy = x2 - x1, y2 - y1
-            nx, ny = -dy * rad * 0.56, dx * rad * 0.56
-            ax.text(mx + nx, my + ny, f"{pct:.0f}%", fontsize=9.8, fontweight="bold", color=col,
-                    ha="center", va="center",
-                    bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="#CBD5E1", lw=0.8, alpha=0.95), zorder=5)
 
     for node in active:
-        if node not in pos:
-            continue
         x, y = pos[node]
         is_p = node in {"Rząd / PiS", "KO / PO", "KP-PSL", "Lewica", "Konfederacja", "Kukiz'15"}
         fc = node_colors.get(node, SLATE)
-        tc = "white" if node != "Inne" else "#0F172A"
-        lbl = node.replace(" / ", " /\n") if len(node) > 13 else node
-        ax.text(x, y, lbl, ha="center", va="center", color=tc,
-                fontsize=10.2 if is_p else 9.5, fontweight="bold",
-                bbox=dict(boxstyle="round,pad=0.48" if is_p else "round,pad=0.42", fc=fc,
-                          ec="white" if is_p else "#0F172A", lw=2.0 if is_p else 1.4), zorder=6)
+        lbl = node.replace(" / ", " /\n") if node == "UE / Zagranica" else node
+        ax.text(
+            x,
+            y,
+            lbl,
+            ha="center",
+            va="center",
+            color="white",
+            fontsize=10.0 if is_p else 9.2,
+            fontweight="bold",
+            bbox=dict(
+                boxstyle="round,pad=0.45" if is_p else "round,pad=0.38",
+                fc=fc,
+                ec="white" if is_p else "#0F172A",
+                lw=2.0 if is_p else 1.5,
+            ),
+            zorder=8,
+        )
 
-    ax.set_xlim(-1.58, 1.56)
-    ax.set_ylim(-1.32, 1.32)
+    ax.set_xlim(-1.74, 1.76)
+    ax.set_ylim(-1.38, 1.32)
+    ax.set_aspect("equal")
     ax.axis("off")
-    ax.set_title(title, color=NAVY, fontsize=14.5, fontweight="bold", pad=8)
+    ax.set_title(title, color=NAVY, fontsize=14.0, fontweight="bold", pad=6)
 
 
 def make_09_networks(edges_econ: pd.DataFrame, edges_fp: pd.DataFrame):
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.5))
-    _draw_clean_net(ax1, edges_econ, "A. Gospodarka — front domowy (→ Rząd / PiS)")
-    _draw_clean_net(ax2, edges_fp, "B. Polityka zagraniczna — otwarcie frontu na UE")
-    plt.tight_layout(w_pad=0.5)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.5))
+    _draw_clean_net(ax1, edges_econ, "A. Gospodarka — front domowy (→ Rząd / PiS)", show_ue=False)
+    _draw_clean_net(ax2, edges_fp, "B. Polityka zagraniczna — otwarcie frontu na UE", show_ue=True)
+    plt.tight_layout(w_pad=0.6)
     plt.savefig(FIG_DIR / "v2_09_networks.png", bbox_inches="tight")
     plt.close()
 
@@ -548,7 +644,7 @@ def make_10_h3_targets(master: dict):
     ax.set_yticklabels([TOPIC_PL[t] for t in topics], fontsize=11.8, fontweight="bold")
     ax.invert_yaxis()
     ax.set_xlim(0, 100)
-    ax.set_xlabel("Udział celu w atakach danego tematu (% ważone)", fontsize=11)
+    ax.set_xlabel("Udział celu w atakach danego tematu (% pełnego spisu)", fontsize=11)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.legend(loc="lower left", bbox_to_anchor=(0.0, 1.01), ncol=3, frameon=False, fontsize=10)
@@ -626,7 +722,7 @@ def make_12_h5_forest(master: dict):
         if "M4b" in r["method"]:
             tick.set_color(CRIMSON)
     ax.invert_yaxis()
-    ax.set_xlim(-15.2, 18.5)
+    ax.set_xlim(-15.2, 21.0)
     ax.set_xticks([-15, -10, -5, 0])
     ax.set_xticklabels(["−15", "−10", "−5", "0"], fontsize=11.5)
     ax.set_xlabel("Efekt H1: Δ = Gospodarka − Polityka zagraniczna (p.p., z 95% CI, N = 29 646)", fontsize=12)

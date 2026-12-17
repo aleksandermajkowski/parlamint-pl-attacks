@@ -22,15 +22,15 @@
     "text": "Kilka przykładów. Kiedy w 2005 r. przejęliście władzę, było 371 żłobków. Kiedy ją oddawaliście, było 373. Przybyło ich raptem dwa. Teraz mamy 1800."
   },
   "fp_vs_ue": {
-    "seg_id": "seg32446",
-    "date": "2016-01-28",
+    "seg_id": "seg54678",
+    "date": "2016-03-17",
     "body": "Sejm",
     "party": "PiS",
-    "speaker": "Chruszcz, Sylwester",
+    "speaker": "Mosiński, Jan",
     "topic": "polityka_zagraniczna",
     "cel": "ue_zagranica",
-    "podmiot": "Merkel",
-    "text": "Już na końcu chciałbym podkreślić, że prezydencja luksemburska nie powstrzymała zgubnej polityki herzlich willkommen pani kanclerz Merkel. Kompletnie nie."
+    "podmiot": "Komisja Wenecka",
+    "text": "Taki sposób postępowania Komisji Weneckiej powinien wzbudzić nasz sprzeciw, a co najmniej zasługuje na wytknięcie."
   },
   "fp_non_attack_leg": {
     "seg_id": "seg489434",

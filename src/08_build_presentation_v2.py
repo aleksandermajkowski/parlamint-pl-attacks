@@ -30,12 +30,19 @@ def img_b64(fname: str) -> str:
     return "data:image/png;base64," + base64.b64encode((FIG_DIR / fname).read_bytes()).decode("ascii")
 
 
+from decimal import Decimal, ROUND_HALF_UP
+
 def pl(x: float, dec: int = 1) -> str:
-    return f"{x:.{dec}f}".replace(".", ",")
+    q = Decimal("10") ** (-dec)
+    d = Decimal(str(x)).quantize(q, rounding=ROUND_HALF_UP)
+    return f"{d:.{dec}f}".replace(".", ",")
 
 
 def pl_s(x: float, dec: int = 1) -> str:
-    return f"{x:+.{dec}f}".replace(".", ",").replace("-", "−")
+    q = Decimal("10") ** (-dec)
+    d = Decimal(str(x)).quantize(q, rounding=ROUND_HALF_UP)
+    sign = "+" if d > 0 else ("−" if d < 0 else "")
+    return f"{sign}{abs(d):.{dec}f}".replace(".", ",")
 
 
 def pl_i(x: float) -> str:
@@ -268,20 +275,20 @@ def build_html() -> str:
 
   /* Hero Plot Twist Slide 6 */
   .vs-banner {{
-    display: grid; grid-template-columns: 1fr 220px 1fr; align-items: center;
+    display: grid; grid-template-columns: 1fr 270px 1fr; align-items: center;
     gap: 16px; margin: 6px 0 14px 0;
   }}
   .vs-box {{
     background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.18);
-    border-radius: 14px; padding: 16px 22px; text-align: center;
+    border-radius: 14px; padding: 14px 22px; text-align: center;
   }}
   .vs-box.win {{ background: rgba(208,52,44,0.22); border-color: #F87171; }}
   .vs-box .vl {{ font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: #CBD5E1; font-weight: 700; }}
-  .vs-box .vn {{ font-family: "IBM Plex Mono", monospace; font-size: 52px; font-weight: 700; color: #FFFFFF; line-height: 1.1; margin-top: 2px; }}
+  .vs-box .vn {{ font-family: "IBM Plex Sans", sans-serif; font-variant-numeric: tabular-nums; font-size: 54px; font-weight: 700; color: #FFFFFF; line-height: 1.08; margin-top: 2px; }}
   .vs-box.win .vn {{ color: #FDE68A; }}
   .vs-mid {{ text-align: center; }}
-  .vs-mid .delta {{ font-family: "IBM Plex Mono", monospace; font-size: 28px; font-weight: 700; color: #FCA5A5; }}
-  .vs-mid .p {{ font-size: 12.5px; color: #CBD5E1; margin-top: 2px; }}
+  .vs-mid .delta {{ font-family: "IBM Plex Sans", sans-serif; font-variant-numeric: tabular-nums; font-size: 32px; font-weight: 700; color: #FCA5A5; }}
+  .vs-mid .p {{ font-size: 11.8px; color: #CBD5E1; margin-top: 3px; line-height: 1.35; }}
   .white-card {{
     background: #FFFFFF; border-radius: 14px; padding: 14px 18px;
     flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
@@ -319,7 +326,7 @@ def build_html() -> str:
     background: #FEF2F2; border-left: 5px solid #D0342C; border-radius: 0 12px 12px 0; padding: 16px 18px;
   }}
   .stat-tile.teal {{ background: #ECFEFF; border-left-color: #0E7490; }}
-  .stat-tile .sv {{ font-family: "IBM Plex Mono", monospace; font-size: 40px; font-weight: 700; color: #B91C1C; line-height: 1; }}
+  .stat-tile .sv {{ font-family: "IBM Plex Sans", sans-serif; font-variant-numeric: tabular-nums; font-size: 42px; font-weight: 700; color: #B91C1C; line-height: 1; }}
   .stat-tile.teal .sv {{ color: #0E7490; }}
   .stat-tile .sl {{ font-size: 14px; color: #1E293B; margin-top: 6px; line-height: 1.35; }}
 
@@ -440,7 +447,7 @@ def build_html() -> str:
   <div class="hdr">
     <div class="kicker">03 · RQ1 — Jakość i koszt metod</div>
     <h1>Tani LLM (DeepSeek V4.1) osiąga F1 = {pl(ds_f1,2)} za ${pl(ds_cost10k,2)} / 10 tys. segmentów</h1>
-    <div class="lead">Przewaga nad metodami klasycznymi (TF-IDF, embeddingi) to aż +12 do +21 p.p. na F1 — i jedyna realna detekcja celu ataku</div>
+    <div class="lead">Przewaga nad metodami klasycznymi (TF-IDF, embeddingi) to aż +18 do +24 p.p. na F1 — i jedyna realna detekcja celu ataku</div>
   </div>
   <div class="chart-main">
     <img src="{img_b64('v2_01_rq1_f1_cost.png')}" alt="RQ1 F1 i koszt">
@@ -478,7 +485,7 @@ def build_html() -> str:
     </div>
     <div class="vs-mid">
       <div class="delta">{pl_s(h1w['diff_pp'])} p.p.</div>
-      <div class="p">p &lt; 10⁻²² · OR = {pl(h1['clustered_logit_is_econ_or'],2)}*</div>
+      <div class="p">p &lt; 10⁻²² · OR surowy = {pl(h1w['odds_ratio'],2)}<br>OR logit (partia+rok+izba) = {pl(h1['clustered_logit_is_econ_or'],2)}</div>
     </div>
     <div class="vs-box win">
       <div class="vl">Polityka zagraniczna</div>
@@ -496,7 +503,7 @@ def build_html() -> str:
   <div class="hdr">
     <div class="kicker">06 · RQ2 — Dlaczego H1 się odwróciła?</div>
     <h1>2016–2021 to wojna o UE i granicę; dopiero wojna 2022 i inflacja odwracają trend</h1>
-    <div class="lead">Dynamika ataków parlamentarnych rok po roku (ParlaMint-PL 5.0, wartości ważone z 95% przedziałem ufności)</div>
+    <div class="lead">Dynamika ataków parlamentarnych rok po roku — pełny spis 100% ParlaMint-PL 5.0 (z 95% przedziałem ufności)</div>
   </div>
   <div class="chart-main">
     <img src="{img_b64('v2_04_yearly_timeline.png')}" alt="Dynamika 2015-2022">
@@ -577,7 +584,7 @@ def build_html() -> str:
       </div>
       <div class="quote-card">
         <div class="qt">„{html.escape(q_hom.get('text','')[:165])}”</div>
-        <div class="qa">— {html.escape(q_hom.get('speaker',''))} ({html.escape(q_hom.get('party',''))}, {html.escape(q_hom.get('date',''))})</div>
+        <div class="qa">Przykład rzadkiego ataku (24,7%) · {html.escape(q_hom.get('speaker',''))} ({html.escape(q_hom.get('party',''))}, {html.escape(q_hom.get('date',''))})</div>
       </div>
     </div>
   </div>
@@ -589,13 +596,13 @@ def build_html() -> str:
   <div class="hdr">
     <div class="kicker">11 · RQ3 / H3 — Sieci „kto kogo atakuje”</div>
     <h1>Gospodarka to wojna domowa o rząd; w polityce zagranicznej otwiera się front na UE</h1>
-    <div class="lead">Udział celu w atakach każdej partii (krawędzie ≥8%; etykiety ≥22% · nazwiska polityków zmapowane z metadanych ParlaMint)</div>
+    <div class="lead">Udział celu w atakach każdej partii (wszystkie krawędzie ≥10% · nazwiska polityków zmapowane z metadanych ParlaMint)</div>
   </div>
   <div class="chart-main">
     <img src="{img_b64('v2_09_networks.png')}" alt="Sieci kto kogo atakuje">
   </div>
   <div class="takeaway red">
-    <b>Dramatyczny zwrot celu:</b> W gospodarce <b>90–95%</b> ataków opozycji trafia w Rząd/PiS, a PiS bije w opozycję i poprzedników. W polityce zagranicznej <b>UE / Zagranica</b> staje się głównym zewnętrznym celem dla <b>PiS ({pl(pis_fp_ue,0)}%)</b> i <b>Konfederacji ({pl(konf_fp_ue,0)}%)</b>!
+    <b>Dramatyczny zwrot celu:</b> W gospodarce <b>75–95%</b> ataków opozycji trafia w Rząd/PiS (u KO aż <b>95%</b>!), a PiS bije w opozycję i poprzedników. W polityce zagranicznej <b>UE / Zagranica</b> staje się głównym zewnętrznym celem dla <b>PiS ({pl(pis_fp_ue,0)}%)</b> i <b>Konfederacji ({pl(konf_fp_ue,0)}%)</b>!
   </div>
   {foot(12, "RQ3 — Sieci ataków")}
 </section>
@@ -604,7 +611,7 @@ def build_html() -> str:
 <section class="slide">
   <div class="hdr">
     <div class="kicker">12 · RQ3 / H3 — Cele ataku we wszystkich 6 tematach</div>
-    <h1>Potwierdzona H3: cel ataku zależy od tematu (χ² = {pl_i(h3['chi2_all_topics'])}, Cramér's V = {pl(h3['cramers_v_econ_vs_fp'],3)})</h1>
+    <h1>Potwierdzona H3: cel ataku zależy od tematu (χ² = {pl_i(h3['chi2_all_topics'])}; Gosp. vs PZ: V = {pl(h3['cramers_v_econ_vs_fp'],3)})</h1>
     <div class="lead">Rozkład celów w 6 tematach (po lewej) oraz najczęściej imiennie atakowane podmioty w korpusie (po prawej)</div>
   </div>
   <div class="grid-62-38">
@@ -618,7 +625,7 @@ def build_html() -> str:
       </div>
       <div class="quote-card">
         <div class="qt">„{html.escape(q_fp.get('text','')[:160])}”</div>
-        <div class="qa">— {html.escape(q_fp.get('speaker',''))} ({html.escape(q_fp.get('party',''))} → UE/KE, {html.escape(q_fp.get('date',''))})</div>
+        <div class="qa">— {html.escape(q_fp.get('speaker',''))} ({html.escape(q_fp.get('party',''))} → {html.escape(q_fp.get('podmiot') or 'UE / Zagranica')}, {html.escape(q_fp.get('date',''))})</div>
       </div>
     </div>
   </div>
@@ -652,7 +659,7 @@ def build_html() -> str:
     <img src="{img_b64('v2_12_h5_forest.png')}" alt="H5 Stabilność metod">
   </div>
   <div class="takeaway teal">
-    <b>Werdykt H5:</b> <b>Kierunek i istotność są w 100% stabilne</b> (nawet czysty TF-IDF odrzuca H1 przy p = 0,001!). Ale <b>podobieństwo semantyczne (M2) przeszacowuje różnicę ~2,6×</b> — tanie LLM-y są dziś niezbędne do rzetelnego pomiaru skali.
+    <b>Werdykt H5:</b> <b>Kierunek i istotność są w 100% stabilne</b> (wszystkie 6 metod odrzucają H1 na tej samej próbie N = 29 646 przy p &lt; 0,004). Jednak <b>podobieństwo semantyczne (M2) przeszacowuje różnicę ~2,6×</b> — tanie LLM-y są niezbędne do rzetelnego pomiaru skali.
   </div>
   {foot(15, "H5 — Stabilność metod")}
 </section>
@@ -681,7 +688,7 @@ def build_html() -> str:
         <div class="v-head"><span class="v-id">H3 · Cele ataku</span><span class="v-pill vp-ok">Potwierdzona</span></div>
         <p>Gospodarka to starcie o rząd (74% ataków w obóz władzy); polityka zagraniczna i migracje otwierają wielki front na <b>UE / Zagranicę</b>.</p>
       </div>
-      <div class="v-num">χ² = {pl_i(h3['chi2_all_topics'])} · Cramér's V = {pl(h3['cramers_v_econ_vs_fp'],3)} · UE: {pl(econ_ue)}% → {pl(fp_ue)}%</div>
+      <div class="v-num">χ² = {pl_i(h3['chi2_all_topics'])} · Gosp. vs PZ: V = {pl(h3['cramers_v_econ_vs_fp'],3)} · UE: {pl(econ_ue)}% → {pl(fp_ue)}%</div>
     </div>
     <div class="v-card">
       <div>

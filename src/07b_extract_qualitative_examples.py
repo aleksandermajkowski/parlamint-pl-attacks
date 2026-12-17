@@ -51,7 +51,7 @@ def main():
         df[(df["topic_group"] == "gospodarka") & (df["party_major"] == "PiS") & (df["atk"] == 1) & (df["cel_refined"].isin(["poprzednie_rzady", "partia_ko"]))]
     )
     out["fp_vs_ue"] = pick_best(
-        df[(df["topic_group"] == "polityka_zagraniczna") & (df["atk"] == 1) & (df["cel_refined"] == "ue_zagranica")]
+        df[(df["topic_group"] == "polityka_zagraniczna") & (df["party_raw"] == "PiS") & (df["atk"] == 1) & (df["cel_refined"] == "ue_zagranica") & (df["podmiot"].str.contains("Komisja|Unia", case=False, na=False))]
     )
     out["fp_non_attack_leg"] = pick_best(
         df[(df["topic_group"] == "polityka_zagraniczna") & (df["atk"] == 0) & (df["aut"] == 1) & (df["leg"] == 1)]
